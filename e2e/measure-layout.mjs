@@ -13,7 +13,7 @@ await mkdir(profile, { recursive: true });
 
 const context = await chromium.launchPersistentContext(profile, {
   headless: false,
-  viewport: { width: 1273, height: 671 },
+  viewport: { width: 430, height: 900 },
   args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`, '--no-first-run']
 });
 
@@ -47,6 +47,7 @@ try {
     };
   });
   console.log(JSON.stringify(metrics, null, 2));
+  await page.screenshot({ path: join(root, 'docs', 'evidence', 'narrow.png') });
 } finally {
   await context.close();
 }

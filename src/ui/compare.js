@@ -163,7 +163,7 @@ function buildPanels() {
       const text = document.createElement('p');
       text.textContent =
         provider.embed === false
-          ? 'Esta plataforma não aceita ser exibida dentro de outra página. Ela abre em aba e a resposta volta para este painel.'
+          ? 'Esta plataforma roda em aba. Ao comparar, ela abre sozinha e a resposta volta para este painel.'
           : 'Modo aba ativa: a plataforma abre em uma aba separada e a resposta volta para cá.';
       const open = document.createElement('button');
       open.type = 'button';

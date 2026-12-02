@@ -188,6 +188,7 @@ export const PROVIDERS = [
   site({
     id: 'deepseek',
     name: 'DeepSeek',
+    spoofNavigation: true,
     url: 'https://chat.deepseek.com/',
     origin: 'https://chat.deepseek.com',
     region: 'CN',
