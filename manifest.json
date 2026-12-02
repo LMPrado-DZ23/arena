@@ -1,112 +1,154 @@
 {
-  "manifest_version": 3,
-  "name": "Arena",
-  "version": "0.9.1",
-  "description": "Arena: 24 IAs lado a lado, automação declarativa, captura e análise com a sua chave.",
-  "minimum_chrome_version": "116",
-  "icons": {
-    "16": "icons/brand/dz23-16.png",
-    "48": "icons/brand/dz23-48.png",
-    "128": "icons/brand/dz23-128.png"
-  },
-  "homepage_url": "https://arena.dz23.com.br",
-  "options_page": "ui/options.html",
-  "options_ui": {
-    "page": "ui/options.html",
-    "open_in_tab": true
-  },
-  "action": {
-    "default_title": "Arena"
-  },
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
-  "side_panel": {
-    "default_path": "ui/home.html"
-  },
-  "permissions": [
-    "storage",
-    "unlimitedStorage",
-    "tabs",
-    "scripting",
-    "alarms",
-    "identity",
-    "declarativeNetRequestWithHostAccess",
-    "sidePanel",
-    "contextMenus"
-  ],
-  "host_permissions": [
-    "https://chatgpt.com/*",
-    "https://gemini.google.com/*",
-    "https://grok.com/*",
-    "https://claude.ai/*",
-    "https://chat.deepseek.com/*",
-    "https://dots.ai/*",
-    "https://doubao.com/*",
-    "https://metaso.cn/*",
-    "https://yiyan.baidu.com/*",
-    "https://yuanbao.tencent.com/*",
-    "https://arena.ai/*",
-    "https://nanoai.live/*",
-    "https://chatglm.cn/*",
-    "https://kimi.com/*",
-    "https://www.qianwen.com/*",
-    "https://chat.qwen.ai/*",
-    "https://zhida.zhihu.com/*",
-    "https://www.xiaohongshu.com/*",
-    "https://copilot.com/*",
-    "https://www.perplexity.ai/*",
-    "https://poe.com/*",
-    "https://chat.z.ai/*",
-    "https://chat.mistral.ai/*",
-    "https://agent.minimax.io/*"
-  ],
-  "optional_host_permissions": [
-    "https://*/*",
-    "http://localhost/*",
-    "http://127.0.0.1/*"
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://gemini.google.com/*",
-        "https://grok.com/*",
-        "https://claude.ai/*",
-        "https://chat.deepseek.com/*",
-        "https://dots.ai/*",
-        "https://doubao.com/*",
-        "https://metaso.cn/*",
-        "https://yiyan.baidu.com/*",
-        "https://yuanbao.tencent.com/*",
-        "https://arena.ai/*",
-        "https://nanoai.live/*",
-        "https://chatglm.cn/*",
-        "https://kimi.com/*",
-        "https://www.qianwen.com/*",
-        "https://chat.qwen.ai/*",
-        "https://zhida.zhihu.com/*",
-        "https://www.xiaohongshu.com/*",
-        "https://copilot.com/*",
-        "https://www.perplexity.ai/*",
-        "https://poe.com/*",
-        "https://chat.z.ai/*",
-        "https://chat.mistral.ai/*",
-        "https://agent.minimax.io/*"
-      ],
-      "js": ["content/inject.js"],
-      "all_frames": true,
-      "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["ui/report.html", "ui/compare.html", "lib/*"],
-      "matches": ["https://*/*"]
-    }
-  ],
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src *; frame-src *"
-  }
+    "manifest_version":  3,
+    "name":  "Arena",
+    "version":  "0.9.1",
+    "description":  "Arena: 24 IAs lado a lado, automaÃ§Ã£o declarativa, captura e anÃ¡lise com a sua chave.",
+    "minimum_chrome_version":  "116",
+    "icons":  {
+                  "16":  "icons/brand/dz23-16.png",
+                  "48":  "icons/brand/dz23-48.png",
+                  "128":  "icons/brand/dz23-128.png"
+              },
+    "homepage_url":  "https://arena.dz23.com.br",
+    "options_page":  "ui/options.html",
+    "options_ui":  {
+                       "page":  "ui/options.html",
+                       "open_in_tab":  true
+                   },
+    "action":  {
+                   "default_title":  "Arena"
+               },
+    "background":  {
+                       "service_worker":  "background.js",
+                       "type":  "module"
+                   },
+    "side_panel":  {
+                       "default_path":  "ui/home.html"
+                   },
+    "permissions":  [
+                        "storage",
+                        "unlimitedStorage",
+                        "tabs",
+                        "scripting",
+                        "alarms",
+                        "identity",
+                        "declarativeNetRequestWithHostAccess",
+                        "sidePanel",
+                        "contextMenus"
+                    ],
+    "host_permissions":  [
+                             "https://chatgpt.com/*",
+                             "https://gemini.google.com/*",
+                             "https://grok.com/*",
+                             "https://claude.ai/*",
+                             "https://chat.deepseek.com/*",
+                             "https://dots.ai/*",
+                             "https://doubao.com/*",
+                             "https://metaso.cn/*",
+                             "https://yiyan.baidu.com/*",
+                             "https://yuanbao.tencent.com/*",
+                             "https://arena.ai/*",
+                             "https://nanoai.live/*",
+                             "https://chatglm.cn/*",
+                             "https://kimi.com/*",
+                             "https://www.qianwen.com/*",
+                             "https://chat.qwen.ai/*",
+                             "https://zhida.zhihu.com/*",
+                             "https://www.xiaohongshu.com/*",
+                             "https://copilot.com/*",
+                             "https://www.perplexity.ai/*",
+                             "https://poe.com/*",
+                             "https://chat.z.ai/*",
+                             "https://chat.mistral.ai/*",
+                             "https://agent.minimax.io/*"
+                         ],
+    "optional_host_permissions":  [
+                                      "https://*/*",
+                                      "http://localhost/*",
+                                      "http://127.0.0.1/*"
+                                  ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://chatgpt.com/*",
+                                                "https://gemini.google.com/*",
+                                                "https://grok.com/*",
+                                                "https://claude.ai/*",
+                                                "https://chat.deepseek.com/*",
+                                                "https://dots.ai/*",
+                                                "https://doubao.com/*",
+                                                "https://metaso.cn/*",
+                                                "https://yiyan.baidu.com/*",
+                                                "https://yuanbao.tencent.com/*",
+                                                "https://arena.ai/*",
+                                                "https://nanoai.live/*",
+                                                "https://chatglm.cn/*",
+                                                "https://kimi.com/*",
+                                                "https://www.qianwen.com/*",
+                                                "https://chat.qwen.ai/*",
+                                                "https://zhida.zhihu.com/*",
+                                                "https://www.xiaohongshu.com/*",
+                                                "https://copilot.com/*",
+                                                "https://www.perplexity.ai/*",
+                                                "https://poe.com/*",
+                                                "https://chat.z.ai/*",
+                                                "https://chat.mistral.ai/*",
+                                                "https://agent.minimax.io/*"
+                                            ],
+                                "js":  [
+                                           "content/inject.js"
+                                       ],
+                                "all_frames":  true,
+                                "run_at":  "document_idle"
+                            },
+                            {
+                                "matches":  [
+                                                "https://chatgpt.com/*",
+                                                "https://gemini.google.com/*",
+                                                "https://grok.com/*",
+                                                "https://claude.ai/*",
+                                                "https://chat.deepseek.com/*",
+                                                "https://dots.ai/*",
+                                                "https://doubao.com/*",
+                                                "https://metaso.cn/*",
+                                                "https://yiyan.baidu.com/*",
+                                                "https://yuanbao.tencent.com/*",
+                                                "https://arena.ai/*",
+                                                "https://nanoai.live/*",
+                                                "https://chatglm.cn/*",
+                                                "https://kimi.com/*",
+                                                "https://www.qianwen.com/*",
+                                                "https://chat.qwen.ai/*",
+                                                "https://zhida.zhihu.com/*",
+                                                "https://www.xiaohongshu.com/*",
+                                                "https://copilot.com/*",
+                                                "https://www.perplexity.ai/*",
+                                                "https://poe.com/*",
+                                                "https://chat.z.ai/*",
+                                                "https://chat.mistral.ai/*",
+                                                "https://agent.minimax.io/*"
+                                            ],
+                                "js":  [
+                                           "content/frame-guard.js"
+                                       ],
+                                "all_frames":  true,
+                                "run_at":  "document_start",
+                                "world":  "MAIN"
+                            }
+                        ],
+    "web_accessible_resources":  [
+                                     {
+                                         "resources":  [
+                                                           "ui/report.html",
+                                                           "ui/compare.html",
+                                                           "lib/*"
+                                                       ],
+                                         "matches":  [
+                                                         "https://*/*"
+                                                     ]
+                                     }
+                                 ],
+    "content_security_policy":  {
+                                    "extension_pages":  "script-src \u0027self\u0027; object-src \u0027self\u0027; connect-src *; frame-src *"
+                                }
 }
