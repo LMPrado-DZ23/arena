@@ -6,7 +6,7 @@
     <title>Arena</title>
     <link rel="stylesheet" href="compare.css" />
   </head>
-  <body>
+  <body class="app-compare">
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">AR</span>
@@ -39,8 +39,8 @@
 
       <section id="panels" class="panels" aria-label="Painéis das plataformas"></section>
 
-      <section class="analysis" aria-labelledby="analysisTitle">
-        <div class="analysis-head">
+      <details class="analysis" id="analysisDrawer">
+        <summary class="analysis-head">
           <h2 id="analysisTitle">Análise</h2>
           <div class="analysis-controls">
             <label for="template" class="sr-only">Modelo de análise</label>
@@ -49,12 +49,12 @@
             <button id="analyze" type="button" class="primary" disabled>Analisar</button>
             <button id="copyAnalysis" type="button" class="ghost" disabled>Copiar</button>
           </div>
-        </div>
+        </summary>
         <p id="analysisHint" class="hint">
           Configure a chave do modelo em Opções. Sem chave, a comparação funciona e a análise fica desligada.
         </p>
         <pre id="analysisOutput" class="output" tabindex="0" aria-live="polite"></pre>
-      </section>
+      </details>
     </main>
 
     <dialog id="historyDialog" aria-labelledby="historyTitle">

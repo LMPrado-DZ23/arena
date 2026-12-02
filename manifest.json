@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Arena",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Arena: 24 IAs lado a lado, automação declarativa, captura e análise com a sua chave.",
   "minimum_chrome_version": "116",
   "icons": {

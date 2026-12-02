@@ -113,14 +113,16 @@ function providerConfig(provider) {
  * Uma unica mensagem para todos os frames da aba: cada frame reconhece a
  * plataforma pela propria origem e executa so a parte dele.
  */
-async function broadcastJob(job) {
+async function broadcastJob(job, onlyIds = null) {
   const tabId = state.compareTabId;
   if (!Number.isFinite(tabId)) return;
   const configs = {};
-  for (const providerId of Object.keys(job.panels)) {
+  const ids = onlyIds || Object.keys(job.panels);
+  for (const providerId of ids) {
     const provider = getProvider(providerId);
     if (provider) configs[providerId] = providerConfig(provider);
   }
+  if (!Object.keys(configs).length) return;
   try {
     await chrome.tabs.sendMessage(tabId, {
       type: 'CS_RUN',
@@ -246,10 +248,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       case 'RUN_ALL': {
         const job = await createJob(message.prompt, message.providerIds);
         sendResponse({ ok: true, jobId: job.id, panels: job.panels });
+        const ids = Object.keys(job.panels);
+        const tabIds = ids.filter((id) => getProvider(id)?.embed === false);
+        const frameIds = ids.filter((id) => getProvider(id)?.embed !== false);
         if (message.mode === 'tabs') {
-          await openProviderTabs(job.prompt, Object.keys(job.panels));
+          await openProviderTabs(job.prompt, ids);
         } else {
-          setTimeout(() => { broadcastJob(job).catch(() => {}); }, 150);
+          if (frameIds.length) setTimeout(() => { broadcastJob(job, frameIds).catch(() => {}); }, 150);
+          if (tabIds.length) await openProviderTabs(job.prompt, tabIds);
         }
         return;
       }

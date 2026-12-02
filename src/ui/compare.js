@@ -96,7 +96,11 @@ function buildPanels() {
   state.panels.clear();
 
   const prompt = $('prompt').value.trim();
-  for (const provider of selectedProviders()) {
+  const chosen = selectedProviders();
+  const cols = Math.max(1, Math.min(chosen.length || 1, 4));
+  host.style.setProperty('--cols', String(cols));
+
+  for (const provider of chosen) {
     const section = document.createElement('article');
     section.className = 'panel';
     section.dataset.provider = provider.id;
@@ -120,7 +124,7 @@ function buildPanels() {
     body.style.flex = '1';
     body.style.display = 'flex';
 
-    if (state.settings.iframeMode) {
+    if (state.settings.iframeMode && provider.embed !== false) {
       const frame = document.createElement('iframe');
       frame.className = 'panel-frame';
       frame.src = frameSrc(provider, prompt);
@@ -154,7 +158,10 @@ function buildPanels() {
       const fallback = document.createElement('div');
       fallback.className = 'panel-fallback';
       const text = document.createElement('p');
-      text.textContent = 'Modo aba ativa: a plataforma abre em uma aba separada e a resposta volta para cá.';
+      text.textContent =
+        provider.embed === false
+          ? 'Esta plataforma não aceita ser exibida dentro de outra página. Ela abre em aba e a resposta volta para este painel.'
+          : 'Modo aba ativa: a plataforma abre em uma aba separada e a resposta volta para cá.';
       const open = document.createElement('button');
       open.type = 'button';
       open.className = 'ghost';
@@ -580,18 +587,21 @@ async function init() {
   state.remote = remotePair && remoteRequest ? { pairId: remotePair, requestId: remoteRequest } : null;
 
   fillTemplates();
+
+  // DNR tem que estar ativa ANTES de criar os iframes — senão o primeiro load
+  // bate no XFO/CSP e o painel fica com a página de erro do Chrome.
+  await chrome.runtime.sendMessage({ type: 'REGISTER_COMPARE' }).catch(() => null);
+  const prepared = await chrome.runtime.sendMessage({ type: 'PREPARE_TAB' }).catch(() => null);
+  if (!prepared?.ok) {
+    setStatus('Sem permissão para liberar enquadramento nesta aba; as plataformas vão abrir em abas.', 'error');
+  }
+
   buildChips();
   buildPanels();
 
   const presetPrompt = params.get('q');
   if (presetPrompt) {
     $('prompt').value = presetPrompt;
-  }
-
-  await chrome.runtime.sendMessage({ type: 'REGISTER_COMPARE' }).catch(() => null);
-  const prepared = await chrome.runtime.sendMessage({ type: 'PREPARE_TAB' }).catch(() => null);
-  if (!prepared?.ok) {
-    setStatus('Sem permissão para liberar enquadramento nesta aba; use "Abrir em abas".', 'error');
   }
 
   chrome.runtime.onMessage.addListener((message) => {

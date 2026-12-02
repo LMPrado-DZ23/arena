@@ -80,11 +80,30 @@ const VERIFIED_IDS = new Set([
   'minimax'
 ]);
 
+/**
+ * Plataformas que NÃO carregam dentro de iframe, mesmo com XFO/CSP removidos
+ * (`e2e/diagnose-embed.mjs` → `docs/evidence/embed-matrix.json`, 2026-12-02).
+ * Para elas o comparador abre uma aba e roda a automação lá.
+ */
+const NO_EMBED_IDS = new Set([
+  'deepseek',
+  'doubao',
+  'metaso',
+  'arena',
+  'nanoai',
+  'zhida',
+  'copilot',
+  'perplexity',
+  'qwen',
+  'zai'
+]);
+
 /** @param {any} definition */
 function site(definition) {
   return {
     supportUrlQuery: false,
     verified: VERIFIED_IDS.has(definition.id),
+    embed: !NO_EMBED_IDS.has(definition.id),
     ...definition
   };
 }
