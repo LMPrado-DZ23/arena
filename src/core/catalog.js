@@ -14,6 +14,8 @@ import { validateProvider } from './handlers.js';
 
 /** @typedef {'information'|'agents'|'assistant'} ProviderType */
 
+import { PLATFORM_META } from './platform-meta.js';
+
 const EXCLUDE = ['nav', 'footer', 'button', 'svg', 'script', 'style'];
 
 const CAP_GENERIC = {
@@ -89,10 +91,21 @@ const NO_EMBED_IDS = new Set(['nanoai']);
 
 /** @param {any} definition */
 function site(definition) {
+  const meta = PLATFORM_META[definition.id] || {};
   return {
     supportUrlQuery: false,
     verified: VERIFIED_IDS.has(definition.id),
     embed: !NO_EMBED_IDS.has(definition.id),
+    vendor: meta.vendor || 'desconhecido',
+    category: meta.category || 'chat',
+    modalities: meta.modalities || ['texto'],
+    models: meta.models || [],
+    api: meta.api || 'não pública',
+    docs: meta.docs || '',
+    adapter: 'declarativo',
+    sendMethod: 'botão de enviar, com Enter como reserva',
+    captureMethod: 'seletores do site + comparação com o texto anterior',
+    fallbacks: ['aba', 'Enter'],
     ...definition
   };
 }

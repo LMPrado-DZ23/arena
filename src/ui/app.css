@@ -407,3 +407,38 @@ html, body {
 .entry a.hint { display: block; margin: 4px 0; word-break: break-all; }
 
 
+
+/* --------------------------------------------------- catálogo de plataformas */
+
+.page-catalog main { max-width: 1180px; }
+.catalog-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip-static {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 10px; font-size: 12px; background: #fff; color: var(--text);
+}
+.catalog-filters .filter { cursor: pointer; }
+.catalog-filters .filter.active { background: var(--text); color: #fff; border-color: var(--text); }
+.catalog-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin: 14px 0 40px; }
+.platform-card { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 14px 16px; }
+.platform-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.platform-avatar {
+  width: 34px; height: 34px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; background: #f2f2f0;
+  font-size: 12px; font-weight: 700; color: #4a4a47;
+}
+.platform-title { flex: 1; min-width: 0; }
+.platform-title h2 { margin: 0; font-size: 14.5px; }
+.platform-title p { margin: 0; font-size: 12px; color: var(--muted); }
+.platform-grid { display: grid; grid-template-columns: 1fr; gap: 4px; }
+.field { display: flex; gap: 8px; font-size: 12px; line-height: 1.45; }
+.field-label { color: var(--muted); min-width: 108px; flex: none; }
+.field-value { color: var(--text); word-break: break-word; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; border: 1px solid transparent; }
+.badge.ok { background: #eaf4ec; color: #1f6b33; border-color: #cfe6d5; }
+.badge.warn { background: #fdf3df; color: #7a5310; border-color: #f0dfb8; }
+.badge.bad { background: #fdeceb; color: #8a2a24; border-color: #f3cfcc; }
+.page-catalog .topbar { position: static; padding: 10px 16px; }
+.page-catalog .brand { align-items: center; gap: 8px; }
+.page-catalog .brand-mark { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+.page-catalog .topbar-actions { display: flex; gap: 6px; }
