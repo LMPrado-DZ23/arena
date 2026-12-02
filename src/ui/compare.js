@@ -135,6 +135,7 @@ function buildPanels() {
       frame.referrerPolicy = 'no-referrer';
       frame.addEventListener('load', () => {
         frame.dataset.loaded = '1';
+        renderPanel(provider.id, { status: 'done' });
       });
       body.append(frame);
 
@@ -635,8 +636,10 @@ async function init() {
   });
   $('analysisToggle').addEventListener('click', () => {
     const drawer = $('analysisDrawer');
-    drawer.open = !drawer.open;
+    drawer.classList.toggle('visible');
+    if (drawer.classList.contains('visible')) drawer.open = true;
   });
+  $('accountButton').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('runTabs').addEventListener('click', () => runComparison('tabs'));
   $('analyze').addEventListener('click', analyze);
   $('favorite').addEventListener('click', toggleRunFavorite);

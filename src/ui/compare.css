@@ -385,3 +385,14 @@ body.app-compare .edge-btn {
 body.app-compare .edge-left { left: 6px; }
 body.app-compare .edge-right { right: 6px; }
 body.app-compare .edge-btn:hover { background: #f7f7f5; }
+body.app-compare .bar-handle { color: #b9b9b5; font-size: 14px; line-height: 1; padding: 0 2px; cursor: grab; }
+body.app-compare .bar-avatar {
+  width: 30px; height: 30px; border-radius: 50%; border: 0;
+  background: #1f1f1f; color: #fff; font-size: 10px; font-weight: 700;
+  cursor: pointer; flex: none;
+}
+body.app-compare details.analysis { display: none; }
+body.app-compare details.analysis.visible { display: block; }
+body.app-compare .panel { overflow: hidden; }
+body.app-compare .panel-frame { width: 100%; }
+body.app-compare .edge-btn { z-index: 9; }
