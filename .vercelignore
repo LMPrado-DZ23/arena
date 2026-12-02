@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.tmp/
+docs/evidence/
+tests/
+e2e/
+scripts/
+server/.data/
+*.log

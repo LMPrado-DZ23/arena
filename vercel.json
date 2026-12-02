@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "echo sem-build",
+  "installCommand": "npm install --omit=dev",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/healthz", "destination": "/api/health" },
+    { "source": "/v1/:path*", "destination": "/api/gateway?__p=/$1" }
+  ],
+  "functions": {
+    "api/gateway.js": {
+      "maxDuration": 60
+    }
+  }
+}

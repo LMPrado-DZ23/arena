@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arena</title>
+    <link rel="stylesheet" href="compare.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AR</span>
+        <span class="brand-name">Arena</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="openOptions" type="button" class="ghost">Opções</button>
+        <button id="openHistory" type="button" class="ghost">Histórico</button>
+        <a id="openGeo" class="ghost" href="report.html" target="_blank" rel="noopener">GEO</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="composer" aria-labelledby="composerTitle">
+        <h1 id="composerTitle" class="sr-only">Comparar respostas</h1>
+        <label class="sr-only" for="prompt">Pergunta</label>
+        <textarea id="prompt" rows="3" placeholder="Escreva a pergunta e envie para todas as IAs selecionadas…"></textarea>
+
+        <div class="composer-row">
+          <div class="chips" id="chips" role="group" aria-label="Plataformas"></div>
+          <div class="composer-actions">
+            <span id="hint" class="hint">Ctrl+Enter envia</span>
+            <button id="runTabs" type="button" class="ghost">Abrir em abas</button>
+            <button id="run" type="button" class="primary">Comparar</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite">Pronto.</div>
+
+      <section id="panels" class="panels" aria-label="Painéis das plataformas"></section>
+
+      <section class="analysis" aria-labelledby="analysisTitle">
+        <div class="analysis-head">
+          <h2 id="analysisTitle">Análise</h2>
+          <div class="analysis-controls">
+            <label for="template" class="sr-only">Modelo de análise</label>
+            <select id="template"></select>
+            <button id="favorite" type="button" class="ghost" disabled>Favoritar</button>
+            <button id="analyze" type="button" class="primary" disabled>Analisar</button>
+            <button id="copyAnalysis" type="button" class="ghost" disabled>Copiar</button>
+          </div>
+        </div>
+        <p id="analysisHint" class="hint">
+          Configure a chave do modelo em Opções. Sem chave, a comparação funciona e a análise fica desligada.
+        </p>
+        <pre id="analysisOutput" class="output" tabindex="0" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <dialog id="historyDialog" aria-labelledby="historyTitle">
+      <div class="dialog-head">
+        <h2 id="historyTitle">Histórico</h2>
+        <button id="closeHistory" type="button" class="ghost">Fechar</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div class="dialog-foot">
+        <button id="exportHistory" type="button" class="ghost">Exportar JSON</button>
+        <button id="clearHistory" type="button" class="danger">Limpar</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="compare.js"></script>
+  </body>
+</html>

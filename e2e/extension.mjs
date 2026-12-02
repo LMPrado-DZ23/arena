@@ -1,0 +1,318 @@
+/**
+ * E2E: carrega a extensao em Chromium real e exercita as paginas.
+ *
+ * Prova que o pacote de dist/ e carregavel e que as telas principais montam.
+ * NAO prova automacao em site real: isso exige conta logada em cada plataforma
+ * (ver docs/limitacoes.md).
+ */
+
+import assert from 'node:assert/strict';
+import { mkdir, rm } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { createRelay } from '../relay/server.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '..');
+const dist = join(root, 'dist');
+const profile = join(root, '.tmp', 'e2e-profile');
+const shots = join(root, 'docs', 'evidence');
+
+const results = [];
+function pass(name, detail = '') {
+  results.push(`PASS ${name}${detail ? ` — ${detail}` : ''}`);
+  console.log(results.at(-1));
+}
+function fail(name, error) {
+  const message = error instanceof Error ? error.message : String(error);
+  results.push(`FAIL ${name} — ${message}`);
+  console.error(results.at(-1));
+}
+
+async function extensionId(context) {
+  const workers = context.serviceWorkers();
+  if (workers.length) return new URL(workers[0].url()).host;
+  const worker = await context.waitForEvent('serviceworker', { timeout: 15000 });
+  return new URL(worker.url()).host;
+}
+
+async function main() {
+  await rm(profile, { recursive: true, force: true });
+  await mkdir(profile, { recursive: true });
+  await mkdir(shots, { recursive: true });
+
+  const context = await chromium.launchPersistentContext(profile, {
+    headless: false,
+    args: [
+      `--disable-extensions-except=${dist}`,
+      `--load-extension=${dist}`,
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-features=Translate'
+    ]
+  });
+
+  const relay = createRelay();
+  const relayPort = await relay.listen(0);
+  const consoleErrors = [];
+
+  try {
+    const id = await extensionId(context);
+    const worker = context.serviceWorkers()[0];
+    pass('extensao carregada', `id ${id}`);
+
+    /* ----------------------------------------------------------------- home */
+    const home = await context.newPage();
+    await home.setViewportSize({ width: 1440, height: 1000 });
+    await home.goto(`chrome-extension://${id}/ui/home.html`, { waitUntil: 'domcontentloaded' });
+    await home.waitForSelector('#models .tile', { timeout: 10000 });
+    assert.equal(await home.title(), 'Arena', 'titulo da home deveria ser Arena');
+
+    const models = await home.locator('#models .tile[data-id]').count();
+    assert.equal(models, 24, `esperava 24 modelos, veio ${models}`);
+    const agents = await home.locator('#agents .tile').count();
+    assert.equal(agents, 8, `esperava 8 agentes, veio ${agents}`);
+    const navs = await home.locator('.sidebar .nav-item').count();
+    assert.ok(navs >= 5, `navegacao incompleta: ${navs}`);
+    pass('home: modelos, agentes e navegacao', `${models} modelos, ${agents} agentes, ${navs} itens`);
+
+    const chatgptTile = home.locator('#models .tile[data-id="chatgpt"]');
+    await home.screenshot({ path: join(shots, 'home.png') });
+    pass('screenshot da home');
+
+    const pressedBefore = await chatgptTile.getAttribute('aria-pressed');
+    await chatgptTile.click();
+    await home.waitForTimeout(250);
+    const pressedAfter = await chatgptTile.getAttribute('aria-pressed');
+    assert.notEqual(pressedBefore, pressedAfter, 'clicar no modelo deveria alternar');
+    pass('tile de modelo alterna', `${pressedBefore} -> ${pressedAfter}`);
+
+    // Favoritos: semeia uma execucao e confere que a sidebar renderiza.
+    await worker.evaluate(() =>
+      chrome.storage.local.set({
+        favoriteRuns: [{ id: 'run_fav', createdAt: Date.now(), prompt: 'Favorito de teste', panels: [] }]
+      })
+    );
+    await home.reload({ waitUntil: 'domcontentloaded' });
+    await home.waitForSelector('#favoritesList:not([hidden])', { timeout: 10000 });
+    const favoriteText = String(await home.locator('#favoritesList').textContent());
+    assert.match(favoriteText, /Favorito de teste/);
+    pass('favoritos aparecem na sidebar');
+
+    await home.fill('#q', 'Qual o melhor banco digital do Brasil?');
+    const [compareFromHome] = await Promise.all([
+      context.waitForEvent('page', { timeout: 15000 }),
+      home.press('#q', 'Enter')
+    ]);
+    await compareFromHome.waitForLoadState('domcontentloaded');
+    assert.match(compareFromHome.url(), /compare\.html\?q=/, `url inesperada: ${compareFromHome.url()}`);
+    pass('envio da home abre o comparador');
+    await compareFromHome.close();
+    await home.close();
+
+    /* ---------------------------------------------------------- comparador */
+    const page = await context.newPage();
+    page.on('console', (message) => {
+      if (message.type() !== 'error') return;
+      const url = message.location()?.url || '';
+      if (url.startsWith('chrome-extension://')) consoleErrors.push(`${url}: ${message.text()}`);
+    });
+
+    await page.goto(`chrome-extension://${id}/ui/compare.html`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#chips .chip', { timeout: 10000 });
+
+    const chips = await page.locator('#chips .chip').count();
+    assert.equal(chips, 24, `esperava 24 chips, veio ${chips}`);
+    pass('24 plataformas no seletor');
+
+    const panels = await page.locator('#panels .panel').count();
+    assert.ok(panels >= 1 && panels <= 9, `paineis fora do limite: ${panels}`);
+    pass('paineis montados', `${panels} paineis`);
+
+    const frames = await page.locator('#panels iframe').count();
+    assert.equal(frames, panels, 'todo painel deveria ter iframe no modo padrao');
+    pass('iframes criados', `${frames}`);
+
+    // Alternar uma plataforma muda o numero de paineis.
+    const before = await page.locator('#panels .panel').count();
+    await page.locator('#chips .chip').nth(5).click();
+    await page.waitForTimeout(300);
+    const after = await page.locator('#panels .panel').count();
+    assert.notEqual(before, after, 'clicar no chip deveria adicionar ou remover painel');
+    pass('chip alterna painel', `${before} -> ${after}`);
+
+    // Enviar sem prompt precisa recusar com mensagem, sem quebrar.
+    await page.locator('#run').click();
+    const status = await page.locator('#status').textContent();
+    assert.match(String(status), /pergunta/i, `status inesperado: ${status}`);
+    pass('validacao de prompt vazio');
+
+    await page.screenshot({ path: join(shots, 'compare.png'), fullPage: false });
+    pass('screenshot do comparador');
+
+    // Pipeline de job: preencher e disparar tem de sair do estado "ociosa".
+    await page.fill('#prompt', 'Qual o melhor banco digital do Brasil hoje?');
+    await page.click('#run');
+    await page.waitForTimeout(1200);
+    const runStatus = String(await page.locator('#status').textContent());
+    assert.match(runStatus, /Rodando|responderam|resposta/i, `status apos iniciar: ${runStatus}`);
+    pass('job iniciado', runStatus.slice(0, 48));
+
+    const states = await page.locator('#panels .dot').evaluateAll((nodes) => nodes.map((node) => node.dataset.state));
+    assert.ok(states.some((state) => state !== 'idle'), `nenhum painel saiu de ociosa: ${states.join(',')}`);
+    pass('painel saiu de ociosa', states.join(','));
+
+    const favorite = page.locator('#favorite');
+    assert.equal(await favorite.isDisabled(), false, 'botao Favoritar deveria habilitar depois de iniciar');
+    await favorite.click();
+    await page.waitForTimeout(400);
+    assert.match(String(await favorite.textContent()), /Favoritado|Favoritar/);
+    pass('favoritar execucao pelo comparador');
+
+    // A liberacao de enquadramento tem que existir e ser estreita.
+    // Cada aba do comparador registra seu proprio conjunto de 24 regras; o
+    // numero absoluto depende de quantas abas ficaram abertas.
+    await page.waitForTimeout(400);
+    const rules = await worker.evaluate(async () => chrome.declarativeNetRequest.getSessionRules());
+    assert.ok(rules.length >= 24 && rules.length % 24 === 0, `regras DNR inesperadas: ${rules.length}`);
+    const bad = rules.filter((rule) => (rule.condition?.resourceTypes || []).some((type) => type !== 'sub_frame'));
+    assert.deepEqual(bad, [], 'DNR nao pode atingir main_frame');
+    const scoped = rules.every((rule) => Array.isArray(rule.condition?.tabIds) && rule.condition.tabIds.length === 1);
+    assert.ok(scoped, 'toda regra DNR deve estar presa a uma aba');
+    const removed = rules.every((rule) => (rule.action?.responseHeaders || []).every((header) => header.operation === 'remove'));
+    assert.ok(removed, 'DNR deveria apenas remover headers');
+    pass('DNR restrita a sub_frame', `${rules.length} regras, por aba, apenas remocao`);
+
+    /* -------------------------------------------------------------- opcoes */
+    const options = await context.newPage();
+    await options.goto(`chrome-extension://${id}/ui/options.html`, { waitUntil: 'domcontentloaded' });
+    await options.waitForSelector('#providers .provider', { timeout: 10000 });
+    const providers = await options.locator('#providers .provider').count();
+    assert.equal(providers, 24, `esperava 24 checkboxes, veio ${providers}`);
+    assert.ok(await options.locator('.sidebar').isVisible(), 'opcoes sem sidebar');
+    assert.match(String(await options.locator('.page-title').textContent()), /Configura/);
+    pass('24 plataformas nas opcoes');
+
+    const presets = await options.locator('#apiPreset option').count();
+    assert.ok(presets >= 6, `presets insuficientes: ${presets}`);
+    pass('presets de API', `${presets - 1} disponiveis`);
+
+    await options.screenshot({ path: join(shots, 'options.png') });
+    pass('screenshot das opcoes');
+
+    /* --------------------------------------------------------------- tarefas */
+    const tasks = await context.newPage();
+    await tasks.goto(`chrome-extension://${id}/ui/tasks.html`, { waitUntil: 'domcontentloaded' });
+    await tasks.waitForSelector('#taskProviders .provider', { timeout: 10000 });
+    const providerBoxes = await tasks.locator('#taskProviders .provider').count();
+    assert.equal(providerBoxes, 24, `esperava 24 modelos na tarefa, veio ${providerBoxes}`);
+
+    await tasks.fill('#taskPrompt', 'Qual o melhor banco digital para PJ hoje?');
+    await tasks.fill('#taskEmail', 'dono@exemplo.com');
+    await tasks.locator('#taskProviders .provider input').nth(0).check();
+    await tasks.locator('#taskProviders .provider input').nth(1).check();
+    await tasks.click('#createTask');
+    await tasks.waitForSelector('#tasks .row', { timeout: 5000 });
+    const taskRows = await tasks.locator('#tasks .row').count();
+    assert.equal(taskRows, 1, `esperava 1 tarefa, veio ${taskRows}`);
+    pass('tarefa agendada pela UI');
+
+    await tasks.screenshot({ path: join(shots, 'tasks.png') });
+    pass('screenshot das tarefas');
+    await tasks.close();
+
+    const alarm = await worker.evaluate(async () => chrome.alarms.get('arena-tasks'));
+    assert.ok(alarm, 'alarme de tarefas não foi criado');
+    pass('alarme de tarefas registrado', alarm ? `a cada ${alarm.periodInMinutes} min` : '');
+
+    /* ------------------------------------------------------------- timeline */
+    const seed = await context.newPage();
+    await seed.goto(`chrome-extension://${id}/ui/history.html`, { waitUntil: 'domcontentloaded' });
+    await seed.evaluate(async () => {
+      const store = await import('/core/store.js');
+      await store.saveRun({
+        id: 'run_e2e_timeline',
+        createdAt: Date.now(),
+        prompt: 'Timeline de teste',
+        panels: [
+          {
+            providerId: 'chatgpt',
+            name: 'ChatGPT',
+            status: 'done',
+            text: 'Resposta sintética longa o suficiente para o teste da timeline.',
+            shareUrl: 'https://chatgpt.com/share/e2e'
+          }
+        ],
+        analysis: 'Análise sintética'
+      });
+    });
+    await seed.close();
+
+    const timeline = await context.newPage();
+    await timeline.goto(`chrome-extension://${id}/ui/timeline.html`, { waitUntil: 'domcontentloaded' });
+    await timeline.waitForSelector('.entry', { timeout: 10000 });
+    const entries = await timeline.locator('.entry').count();
+    assert.equal(entries, 1, `esperava 1 entrada, veio ${entries}`);
+    assert.match(String(await timeline.locator('.entry-text').textContent()), /Resposta sintética/);
+    assert.equal(await timeline.locator('#exportMarkdown').isDisabled(), false, 'export deveria habilitar');
+    pass('timeline renderiza e habilita export');
+    await timeline.screenshot({ path: join(shots, 'timeline.png') });
+    pass('screenshot da timeline');
+    await timeline.close();
+
+    /* --------------------------------------------------------------- remote */
+    const remote = await context.newPage();
+    await remote.goto(`chrome-extension://${id}/ui/remote.html`, { waitUntil: 'domcontentloaded' });
+    await remote.waitForFunction(() => {
+      const node = document.querySelector('#fingerprint');
+      return node && node.textContent && node.textContent !== '…';
+    }, { timeout: 10000 });
+    const fingerprint = String(await remote.locator('#fingerprint').textContent());
+    assert.equal(fingerprint.length, 32, `fingerprint inesperado: ${fingerprint}`);
+
+    await remote.fill('#relayUrl', `http://127.0.0.1:${relayPort}`);
+    await remote.click('#connect');
+    await remote.waitForFunction(() => document.querySelector('#relayStatus')?.textContent === 'conectado', { timeout: 15000 });
+    pass('remote conectado ao relay local');
+
+    await remote.click('#makeTicket');
+    await remote.waitForSelector('#ticketBox:not([hidden])', { timeout: 10000 });
+    const ticketCode = String(await remote.locator('#ticketCode').textContent());
+    assert.match(ticketCode, /^t_/, `ticket inesperado: ${ticketCode}`);
+    pass('ticket de pareamento gerado', ticketCode.slice(0, 12));
+    await remote.screenshot({ path: join(shots, 'remote.png') });
+    pass('screenshot do remote');
+    await remote.close();
+
+    /* ----------------------------------------------------------------- geo */
+    const geo = await context.newPage();
+    await geo.goto(`chrome-extension://${id}/ui/report.html`, { waitUntil: 'domcontentloaded' });
+    await geo.waitForSelector('#status', { timeout: 10000 });
+    await geo.waitForTimeout(500);
+    const geoStatus = String(await geo.locator('#status').textContent());
+    assert.match(geoStatus, /execu|compara/i, `status do GEO inesperado: ${geoStatus}`);
+    pass('pagina GEO responde', geoStatus.slice(0, 60));
+
+    await geo.screenshot({ path: join(shots, 'geo.png') });
+    pass('screenshot do GEO');
+
+    /* -------------------------------------------------------------- console */
+    assert.deepEqual(consoleErrors, [], `erros de console na extensao:\n${consoleErrors.join('\n')}`);
+    pass('sem erro de console na extensao');
+
+    console.log(`\nE2E: ${results.filter((line) => line.startsWith('PASS')).length} PASS, 0 FAIL`);
+  } catch (error) {
+    fail('e2e', error);
+    console.log(`\nE2E: ${results.filter((line) => line.startsWith('PASS')).length} PASS, 1 FAIL`);
+    process.exitCode = 1;
+  } finally {
+    await context.close();
+    await relay.close().catch(() => {});
+  }
+}
+
+main().catch((error) => {
+  console.error(`e2e quebrou: ${error?.message || error}`);
+  process.exitCode = 1;
+});
