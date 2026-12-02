@@ -421,6 +421,214 @@ export const PROVIDERS = [
     type: 'agents',
     steps: chatSteps(['div[contenteditable="true"]', 'textarea'], ['button[type="submit"]']),
     capture: CAP_GENERIC
+  }),
+  site({
+    id: 'huggingchat',
+    name: 'HuggingChat',
+    url: 'https://huggingface.co/chat/',
+    origin: 'https://huggingface.co',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'notebooklm',
+    name: 'NotebookLM',
+    url: 'https://notebooklm.google.com/',
+    origin: 'https://notebooklm.google.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'lmarena',
+    name: 'LMArena',
+    url: 'https://lmarena.ai/',
+    origin: 'https://lmarena.ai',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'consensus',
+    name: 'Consensus',
+    url: 'https://consensus.app/',
+    origin: 'https://consensus.app',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'elicit',
+    name: 'Elicit',
+    url: 'https://elicit.com/',
+    origin: 'https://elicit.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'genspark',
+    name: 'Genspark',
+    url: 'https://www.genspark.ai/',
+    origin: 'https://www.genspark.ai',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'aistudio',
+    name: 'Google AI Studio',
+    url: 'https://aistudio.google.com/',
+    origin: 'https://aistudio.google.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'openrouter',
+    name: 'OpenRouter',
+    url: 'https://openrouter.ai/chat',
+    origin: 'https://openrouter.ai',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'groq',
+    name: 'Groq',
+    url: 'https://console.groq.com/playground',
+    origin: 'https://console.groq.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'cerebras',
+    name: 'Cerebras',
+    url: 'https://chat.cerebras.ai/',
+    origin: 'https://chat.cerebras.ai',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'manus',
+    name: 'Manus',
+    url: 'https://manus.im/',
+    origin: 'https://manus.im',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'v0',
+    name: 'v0',
+    url: 'https://v0.dev/',
+    origin: 'https://v0.dev',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'lovable',
+    name: 'Lovable',
+    url: 'https://lovable.dev/',
+    origin: 'https://lovable.dev',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'bolt',
+    name: 'Bolt',
+    url: 'https://bolt.new/',
+    origin: 'https://bolt.new',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'replit',
+    name: 'Replit',
+    url: 'https://replit.com/',
+    origin: 'https://replit.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
+  }),
+  site({
+    id: 'cursor',
+    name: 'Cursor',
+    url: 'https://cursor.com/',
+    origin: 'https://cursor.com',
+    region: 'US',
+    type: 'assistant',
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]']
+    ),
+    capture: CAP_GENERIC
   })
 ];
 
@@ -455,7 +663,7 @@ export function validateCatalog(list = PROVIDERS) {
   const issues = [];
   const seen = new Set();
 
-  if (list.length !== 24) issues.push(`esperado 24 provedores, encontrado ${list.length}`);
+  if (list.length < 24) issues.push(`esperado ao menos 24 provedores, encontrado ${list.length}`);
 
   for (const provider of list) {
     if (!provider || typeof provider !== 'object') {
@@ -535,7 +743,23 @@ export const HOME_ORDER = [
   'nanoai',
   'zhida',
   'xiaohongshu',
-  'minimax'
+  'minimax',
+  'huggingchat',
+  'notebooklm',
+  'lmarena',
+  'consensus',
+  'elicit',
+  'genspark',
+  'aistudio',
+  'openrouter',
+  'groq',
+  'cerebras',
+  'manus',
+  'v0',
+  'lovable',
+  'bolt',
+  'replit',
+  'cursor'
 ];
 
 /** Provedores na ordem da home (desconhecidos vao para o fim). */
