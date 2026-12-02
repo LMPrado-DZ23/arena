@@ -24,6 +24,7 @@ export const SETTINGS_DEFAULTS = Object.freeze({
   recordHistory: true,
   maxHistory: 150,
   iframeMode: true,
+  layoutCols: 3,
   backendBase: 'https://arena.dz23.com.br',
   relayBase: 'http://localhost:8788',
   api: Object.freeze({ baseUrl: '', model: '', protocol: 'openai', system: '' })
@@ -64,6 +65,7 @@ export function sanitizeSettings(raw) {
     recordHistory: source.recordHistory !== false,
     maxHistory: Number.isFinite(history) ? Math.min(1000, Math.max(10, Math.round(history))) : SETTINGS_DEFAULTS.maxHistory,
     iframeMode: source.iframeMode !== false,
+    layoutCols: Number.isFinite(Number(source.layoutCols)) ? Math.min(4, Math.max(1, Math.round(Number(source.layoutCols)))) : 3,
     backendBase: sanitizeBackendBase(source.backendBase),
     relayBase: sanitizeBackendBase(source.relayBase, SETTINGS_DEFAULTS.relayBase),
     api: {

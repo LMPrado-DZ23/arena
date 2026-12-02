@@ -8,6 +8,7 @@ import { getSession, requestJson } from '../core/account.js';
 import {
   SETTINGS_DEFAULTS,
   getSettings,
+  saveSettings,
   getApiKey,
   saveRun,
   listRuns,
@@ -98,7 +99,7 @@ function buildPanels() {
 
   const prompt = $('prompt').value.trim();
   const chosen = selectedProviders();
-  const cols = Math.max(1, Math.min(chosen.length || 1, 4));
+  const cols = Math.max(1, Math.min(state.settings.layoutCols || 3, chosen.length || 1));
   host.style.setProperty('--cols', String(cols));
 
   for (const provider of chosen) {
@@ -613,6 +614,20 @@ async function init() {
   $('composer').addEventListener('submit', (event) => {
     event.preventDefault();
     runComparison('iframe');
+  });
+  $('layoutToggle').addEventListener('click', async () => {
+    const next = ((state.settings.layoutCols || 3) % 4) + 1;
+    state.settings = await saveSettings({ layoutCols: next });
+    buildPanels();
+    setStatus(next === 1 ? 'Layout: 1 coluna.' : `Layout: ${next} colunas.`);
+  });
+  $('expandToggle').addEventListener('click', () => {
+    const panel = $('modelsPanel');
+    panel.hidden = !panel.hidden;
+  });
+  $('refreshPanels').addEventListener('click', () => {
+    for (const frame of document.querySelectorAll('#panels iframe')) frame.src = frame.src;
+    setStatus('Plataformas recarregadas.');
   });
   $('modelsToggle').addEventListener('click', () => {
     const panel = $('modelsPanel');

@@ -375,3 +375,13 @@ body.app-compare .analysis.drawer {
 body.app-compare .analysis.drawer[open] { padding-bottom: 10px; }
 body.app-compare .analysis.drawer > summary { padding: 10px 0; cursor: pointer; list-style: none; }
 body.app-compare .analysis.drawer > summary::-webkit-details-marker { display: none; }
+body.app-compare .edge-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid #ececea; background: #fff; color: #4a4a47;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  cursor: pointer; z-index: 6; font-size: 14px;
+}
+body.app-compare .edge-left { left: 6px; }
+body.app-compare .edge-right { right: 6px; }
+body.app-compare .edge-btn:hover { background: #f7f7f5; }
