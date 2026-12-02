@@ -85,18 +85,7 @@ const VERIFIED_IDS = new Set([
  * (`e2e/diagnose-embed.mjs` → `docs/evidence/embed-matrix.json`, 2026-12-02).
  * Para elas o comparador abre uma aba e roda a automação lá.
  */
-const NO_EMBED_IDS = new Set([
-  'deepseek',
-  'doubao',
-  'metaso',
-  'arena',
-  'nanoai',
-  'zhida',
-  'copilot',
-  'perplexity',
-  'qwen',
-  'zai'
-]);
+const NO_EMBED_IDS = new Set(['nanoai']);
 
 /** @param {any} definition */
 function site(definition) {
@@ -426,7 +415,7 @@ export const PROVIDERS = [
   site({
     id: 'minimax',
     name: 'MiniMax',
-    url: 'https://agent.minimax.io/',
+    url: 'https://agent.minimax.io/chat',
     origin: 'https://agent.minimax.io',
     region: 'CN',
     type: 'agents',

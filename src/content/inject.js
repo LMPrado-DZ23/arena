@@ -426,3 +426,13 @@
     runJob(response.job);
   });
 })();
+// Avisa o comparador que esta pagina (iframe) carregou de verdade.
+try {
+  const hasComposer = [...document.querySelectorAll('textarea, [contenteditable="true"]')].some((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.width > 40 && rect.height > 10;
+  });
+  chrome.runtime.sendMessage({ type: 'CS_READY', href: location.href, hasComposer }).catch(() => {});
+} catch {
+  /* sem runtime (aba comum) */
+}

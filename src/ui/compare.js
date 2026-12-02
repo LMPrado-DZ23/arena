@@ -33,9 +33,25 @@ const state = {
   analyzing: false,
   taskId: '',
   autoRan: false,
+  ready: new Set(),
+  tabMode: new Set(),
   remote: null
 };
 
+
+function tabFallback(provider) {
+  const fallback = document.createElement('div');
+  fallback.className = 'panel-fallback';
+  const text = document.createElement('p');
+  text.textContent = 'Esta plataforma roda em aba. Ao comparar, ela abre sozinha e a resposta volta para este painel.';
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'ghost';
+  open.textContent = 'Abrir agora';
+  open.addEventListener('click', () => chrome.tabs.create({ url: provider.url, active: false }));
+  fallback.append(text, open);
+  return fallback;
+}
 function setStatus(text, tone = '') {
   const node = $('status');
   node.textContent = text;
@@ -138,6 +154,13 @@ function buildPanels() {
         renderPanel(provider.id, { status: 'done' });
       });
       body.append(frame);
+      setTimeout(() => {
+        if (state.ready.has(provider.id)) return;
+        state.tabMode.add(provider.id);
+        body.replaceChildren(tabFallback(provider));
+        const label = body.closest('.panel')?.querySelector('.panel-state');
+        if (label) label.textContent = 'em aba';
+      }, 9000);
 
       // Site pode recusar enquadramento (ou exigir login em aba de topo).
       // Depois de 12s sem load, oferece o plano B em vez de um quadro branco.
@@ -158,20 +181,8 @@ function buildPanels() {
       }, 12000);
       frame.addEventListener('load', () => clearTimeout(fallbackTimer), { once: true });
     } else {
-      const fallback = document.createElement('div');
-      fallback.className = 'panel-fallback';
-      const text = document.createElement('p');
-      text.textContent =
-        provider.embed === false
-          ? 'Esta plataforma roda em aba. Ao comparar, ela abre sozinha e a resposta volta para este painel.'
-          : 'Modo aba ativa: a plataforma abre em uma aba separada e a resposta volta para cá.';
-      const open = document.createElement('button');
-      open.type = 'button';
-      open.className = 'ghost';
-      open.textContent = 'Abrir agora';
-      open.addEventListener('click', () => chrome.tabs.create({ url: provider.url, active: false }));
-      fallback.append(text, open);
-      body.append(fallback);
+      state.tabMode.add(provider.id);
+      body.append(tabFallback(provider));
     }
 
     const foot = document.createElement('div');
@@ -285,6 +296,7 @@ async function runComparison(mode = 'iframe') {
     type: 'RUN_ALL',
     prompt,
     providerIds: providers.map((provider) => provider.id),
+    tabProviderIds: [...state.tabMode],
     mode
   }).catch((error) => ({ ok: false, error: String(error?.message || error) }));
 
@@ -608,6 +620,10 @@ async function init() {
   }
 
   chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === 'PANEL_READY') {
+      state.ready.add(message.providerId);
+      return false;
+    }
     if (message?.type === 'JOB_UPDATE') onJobUpdate(message);
     return false;
   });

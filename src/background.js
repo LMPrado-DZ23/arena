@@ -299,8 +299,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const job = await createJob(message.prompt, message.providerIds);
         sendResponse({ ok: true, jobId: job.id, panels: job.panels });
         const ids = Object.keys(job.panels);
-        const tabIds = ids.filter((id) => getProvider(id)?.embed === false);
-        const frameIds = ids.filter((id) => getProvider(id)?.embed !== false);
+        const requestedTabs = Array.isArray(message.tabProviderIds) ? message.tabProviderIds : [];
+        const tabIds = ids.filter((id) => requestedTabs.includes(id) || getProvider(id)?.embed === false);
+        const frameIds = ids.filter((id) => !tabIds.includes(id));
         if (message.mode === 'tabs') {
           await openProviderTabs(job.prompt, ids);
         } else {
@@ -315,6 +316,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse(await openProviderTabs(job?.prompt || '', ids));
         return;
       }
+      case 'CS_READY': {
+        const readyProvider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
+        if (readyProvider && message.hasComposer) {
+          await notifyCompare({ type: 'PANEL_READY', providerId: readyProvider.id });
+        }
+        sendResponse({ ok: Boolean(readyProvider) });
+        return;
+      }
+
       case 'CS_HELLO': {
         const provider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (!provider) {
