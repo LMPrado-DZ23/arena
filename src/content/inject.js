@@ -432,7 +432,8 @@ try {
     const rect = el.getBoundingClientRect();
     return rect.width > 40 && rect.height > 10;
   });
-  chrome.runtime.sendMessage({ type: 'CS_READY', href: location.href, hasComposer }).catch(() => {});
+  const contentLen = (document.body?.innerText || '').trim().length;
+  chrome.runtime.sendMessage({ type: 'CS_READY', href: location.href, hasComposer, contentLen }).catch(() => {});
 } catch {
   /* sem runtime (aba comum) */
 }

@@ -160,7 +160,7 @@ function buildPanels() {
         body.replaceChildren(tabFallback(provider));
         const label = body.closest('.panel')?.querySelector('.panel-state');
         if (label) label.textContent = 'em aba';
-      }, 9000);
+      }, 12000);
 
       // Site pode recusar enquadramento (ou exigir login em aba de topo).
       // Depois de 12s sem load, oferece o plano B em vez de um quadro branco.
@@ -621,7 +621,7 @@ async function init() {
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === 'PANEL_READY') {
-      state.ready.add(message.providerId);
+      if (message.hasComposer || Number(message.contentLen) > 80) state.ready.add(message.providerId);
       return false;
     }
     if (message?.type === 'JOB_UPDATE') onJobUpdate(message);

@@ -318,8 +318,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       case 'CS_READY': {
         const readyProvider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
-        if (readyProvider && message.hasComposer) {
-          await notifyCompare({ type: 'PANEL_READY', providerId: readyProvider.id });
+        if (readyProvider) {
+          await notifyCompare({
+            type: 'PANEL_READY',
+            providerId: readyProvider.id,
+            hasComposer: Boolean(message.hasComposer),
+            contentLen: Number(message.contentLen) || 0
+          });
         }
         sendResponse({ ok: Boolean(readyProvider) });
         return;
