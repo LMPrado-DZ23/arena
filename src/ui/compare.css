@@ -311,7 +311,7 @@ body.app-compare .output { max-height: 20vh; }
 /* ------------------------------------------- tela de comparação (fiel ao alvo) */
 
 body.app-compare { margin: 0; background: #fff; }
-body.app-compare main { position: relative; height: 100%; padding: 0; gap: 0; }
+body.app-compare main { position: relative; height: 100%; width: 100%; margin: 0; align-self: stretch; padding: 0; gap: 0; }
 body.app-compare #panels { padding: 0 0 0 0; gap: 10px; }
 body.app-compare .panel { border: 0; border-radius: 0; background: #fff; box-shadow: none; }
 body.app-compare .panel-head {

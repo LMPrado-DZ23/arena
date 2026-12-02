@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-02T22:24:38.545Z",
+  "checkedAt": "2026-12-02T22:38:47.850Z",
   "total": 24,
   "embeds": 14,
-  "blocked": 6,
-  "empty": 4,
-  "errors": 0,
+  "blocked": 0,
+  "empty": 0,
+  "errors": 10,
   "results": [
     {
       "id": "chatgpt",
       "status": "embeds",
       "title": "ChatGPT: Chat, Work, Create & Code with AI",
-      "bodyLen": 506,
+      "bodyLen": 260,
       "frameUrl": "https://chatgpt.com/",
       "error": ""
     },
@@ -18,7 +18,7 @@
       "id": "gemini",
       "status": "embeds",
       "title": "Google Gemini",
-      "bodyLen": 366,
+      "bodyLen": 216,
       "frameUrl": "https://gemini.google.com/app",
       "error": ""
     },
@@ -26,55 +26,55 @@
       "id": "grok",
       "status": "embeds",
       "title": "Grok",
-      "bodyLen": 905,
+      "bodyLen": 909,
       "frameUrl": "https://grok.com/",
       "error": ""
     },
     {
       "id": "claude",
       "status": "embeds",
-      "title": "Claude",
-      "bodyLen": 2000,
-      "frameUrl": "https://claude.ai/logout?involuntary=1&returnTo=%2Flogin%3Ffrom%3Dlogout%26reauth%3D1%26returnTo%3D%252Fnew%253F",
+      "title": "Faça login ou crie uma conta | Claude.ai",
+      "bodyLen": 3512,
+      "frameUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fnew%3F",
       "error": ""
     },
     {
       "id": "deepseek",
-      "status": "empty",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "https://chat.deepseek.com/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "dots",
       "status": "embeds",
       "title": "点点",
-      "bodyLen": 69,
+      "bodyLen": 62,
       "frameUrl": "https://dots.ai/chat/home/new",
       "error": ""
     },
     {
       "id": "doubao",
-      "status": "empty",
-      "title": "豆包",
+      "status": "no-frame",
+      "title": "",
       "bodyLen": 0,
-      "frameUrl": "https://www.doubao.com/security/doubao-region-ban?source=1",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "metaso",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "yiyan",
       "status": "embeds",
       "title": "百度文心助手 - 办公学习一站解决",
-      "bodyLen": 100,
+      "bodyLen": 106,
       "frameUrl": "https://wenxin.baidu.com/?enter_type=yiyan_site",
       "error": ""
     },
@@ -82,32 +82,32 @@
       "id": "yuanbao",
       "status": "embeds",
       "title": "Yuanbao–Tencent's All-in-One AI Assistant",
-      "bodyLen": 48,
+      "bodyLen": 289,
       "frameUrl": "https://yuanbao.tencent.com/chat/naQivTmsDa",
       "error": ""
     },
     {
       "id": "arena",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "nanoai",
-      "status": "empty",
-      "title": "Loading https://nanoai.live/",
+      "status": "no-frame",
+      "title": "",
       "bodyLen": 0,
       "frameUrl": "",
-      "error": "frame.evaluate: Frame was detached"
+      "error": ""
     },
     {
       "id": "chatglm",
       "status": "embeds",
       "title": "AgentMore - 智谱清言 | 多 Agent 云端协作平台",
       "bodyLen": 177,
-      "frameUrl": "https://chatglm.cn/?alichlgref=https://chatglm.cn/main/alltoolsdetail&refer__991=2edd91f327-Si4i3sxj64jcig4ggbrdsgi6zXAlcsMsXsSU36xfCICSisuu4s6s0mlTyixscrcl6BTEkjmsTIcs2E6cskqs6Qs6ZSQsc8k0FsxijBsBE0YwE4ajCsjIXosri05Qs6WsCjigZqDFijZsfqjcsOLyLE6Zej2QgAasQAEbmEjUsjUgcSMICs6lATL5bEsy=8LSQZ8sUy1HssasEFMssOWsM3UY6sjyoAas=/lu_dGvCOjEddxWsdNKUOsBqqPEs02hTKs5sSSQiL5YsTC2rt8q/caHp=zmbK6ps4dUs4bEFbL5oEjosg2QsozyssB9GcQo0qXkvEsNevig9E3T5EaWsA6WrfIeU=8J/9MeZucE7RJKShNsa8kjGssSg0B5_wa5E6X4F3wTS2p3fATvZdyRNA7y2qZjxWHs6fdSJRW0PJwayeX=DR4Tegs",
+      "frameUrl": "https://chatglm.cn/?alichlgref=https://chatglm.cn/main/alltoolsdetail&refer__991=2edd91f327-WbIE/sCsec64s4jRbj5gsxgjlDstSgQWZ5sdVTsIik04gsrRC3PXdoV/uhKN0RtgFJbK1s6usvAosjIsHbsVsT8sJsjWjTTs64s8EjcsFE0csME6ZsdEsusDXs0BKlTsPELgcCt8srgsoe9s/csIGfzBAJgBJcsTkZc5w8sukjh4gO9sjJxNRjKsoJA0ZrDNGjC1r8Zsouskxfcs0fsdifsHxgs5Q02ETapMJzpk1Iadobs5JOKHsh9Uw8CdKEY_PcsU_O9bmUtjZLwTTWsjNGZ=NmR6kjJr/A261r6jxJasTux7kUsNwcWtxso2fjkToyoI87PSoHrOs6wOGfO1kYEsbJwsjFW5WHkG=5jS4ryddKoa8sj0A3IzJyOrYZ6glXw51EuWuI_Wbj8jrY5/UUyUJf4v0Z5kSyTluIksogkgs",
       "error": ""
     },
     {
@@ -122,48 +122,48 @@
       "id": "qianwen",
       "status": "embeds",
       "title": "千问-阿里 AI 助手",
-      "bodyLen": 357,
+      "bodyLen": 339,
       "frameUrl": "https://www.qianwen.com/",
       "error": ""
     },
     {
       "id": "qwen",
-      "status": "empty",
-      "title": "Qwen",
+      "status": "no-frame",
+      "title": "",
       "bodyLen": 0,
-      "frameUrl": "https://chat.qwen.ai/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "zhida",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "xiaohongshu",
       "status": "embeds",
       "title": "- 小红书搜索",
-      "bodyLen": 838,
+      "bodyLen": 62,
       "frameUrl": "https://www.xiaohongshu.com/search_result/?type=51",
       "error": ""
     },
     {
       "id": "copilot",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "perplexity",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
@@ -176,17 +176,17 @@
     },
     {
       "id": "zai",
-      "status": "blocked",
+      "status": "no-frame",
       "title": "",
       "bodyLen": 0,
-      "frameUrl": "chrome-error://chromewebdata/",
+      "frameUrl": "",
       "error": ""
     },
     {
       "id": "mistral",
       "status": "embeds",
       "title": "Vibe Work",
-      "bodyLen": 233,
+      "bodyLen": 224,
       "frameUrl": "https://chat.mistral.ai/work",
       "error": ""
     },
@@ -194,7 +194,7 @@
       "id": "minimax",
       "status": "embeds",
       "title": "MiniMax Code: Minimize Effort, Maximize Intelligence",
-      "bodyLen": 670,
+      "bodyLen": 719,
       "frameUrl": "https://agent.minimax.io/",
       "error": ""
     }

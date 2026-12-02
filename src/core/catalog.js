@@ -86,7 +86,6 @@ const VERIFIED_IDS = new Set([
  * Para elas o comparador abre uma aba e roda a automação lá.
  */
 const NO_EMBED_IDS = new Set([
-  'claude',
   'deepseek',
   'doubao',
   'metaso',
@@ -170,6 +169,7 @@ export const PROVIDERS = [
   site({
     id: 'claude',
     name: 'Claude',
+    spoofNavigation: true,
     url: 'https://claude.ai/new',
     origin: 'https://claude.ai',
     region: 'US',

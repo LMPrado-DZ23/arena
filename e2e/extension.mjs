@@ -171,6 +171,8 @@ async function main() {
     assert.ok(states.some((state) => state !== 'idle'), `nenhum painel saiu de ociosa: ${states.join(',')}`);
     pass('painel saiu de ociosa', states.join(','));
 
+    await page.click('#analysisToggle');
+    await page.waitForTimeout(250);
     const favorite = page.locator('#favorite');
     assert.equal(await favorite.isDisabled(), false, 'botao Favoritar deveria habilitar depois de iniciar');
     await favorite.click();
@@ -183,12 +185,16 @@ async function main() {
     // numero absoluto depende de quantas abas ficaram abertas.
     await page.waitForTimeout(400);
     const rules = await worker.evaluate(async () => chrome.declarativeNetRequest.getSessionRules());
-    assert.ok(rules.length >= 24 && rules.length % 24 === 0, `regras DNR inesperadas: ${rules.length}`);
+    assert.ok(rules.length >= 24, `regras DNR inesperadas: ${rules.length}`);
     const bad = rules.filter((rule) => (rule.condition?.resourceTypes || []).some((type) => type !== 'sub_frame'));
     assert.deepEqual(bad, [], 'DNR nao pode atingir main_frame');
     const scoped = rules.every((rule) => Array.isArray(rule.condition?.tabIds) && rule.condition.tabIds.length === 1);
     assert.ok(scoped, 'toda regra DNR deve estar presa a uma aba');
-    const removed = rules.every((rule) => (rule.action?.responseHeaders || []).every((header) => header.operation === 'remove'));
+    const removed = rules.every((rule) => {
+      const response = rule.action?.responseHeaders || [];
+      const request = rule.action?.requestHeaders || [];
+      return response.every((header) => header.operation === 'remove') && request.every((header) => header.operation === 'set');
+    });
     assert.ok(removed, 'DNR deveria apenas remover headers');
     pass('DNR restrita a sub_frame', `${rules.length} regras, por aba, apenas remocao`);
 

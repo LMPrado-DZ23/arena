@@ -55,6 +55,8 @@ function ruleIdBase(tabId) {
 async function prepareTab(tabId) {
   if (!Number.isFinite(tabId)) return { ok: false, reason: 'tab invalida' };
   const base = ruleIdBase(tabId);
+  const spoofProviders = PROVIDERS.filter((provider) => provider.spoofNavigation);
+
   const rules = PROVIDERS.map((provider, index) => ({
     id: base + index,
     priority: 1,
@@ -72,6 +74,30 @@ async function prepareTab(tabId) {
     }
   }));
 
+  // Alguns sites recusam iframe só por causa dos cabeçalhos Sec-Fetch-*;
+  // para eles a requisição parece uma navegação normal (mesma tática do alvo).
+  for (const [index, provider] of spoofProviders.entries()) {
+    rules.push({
+      id: base + 50 + index,
+      priority: 1,
+      action: {
+        type: 'modifyHeaders',
+        requestHeaders: [
+          { header: 'Sec-Fetch-Dest', operation: 'set', value: 'document' },
+          { header: 'Sec-Fetch-Site', operation: 'set', value: 'same-origin' },
+          { header: 'Sec-Fetch-Mode', operation: 'set', value: 'navigate' },
+          { header: 'Sec-Fetch-User', operation: 'set', value: '?1' },
+          { header: 'Upgrade-Insecure-Requests', operation: 'set', value: '1' }
+        ]
+      },
+      condition: {
+        tabIds: [tabId],
+        resourceTypes: ['sub_frame'],
+        requestDomains: [new URL(provider.origin).hostname]
+      }
+    });
+  }
+
   const existing = await chrome.declarativeNetRequest.getSessionRules();
   const stale = existing.map((rule) => rule.id).filter((id) => id >= base && id < base + 100);
   if (stale.length) await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: stale });
@@ -81,6 +107,30 @@ async function prepareTab(tabId) {
 
 async function releaseTab(tabId) {
   const base = ruleIdBase(tabId);
+  // Alguns sites recusam iframe só por causa dos cabeçalhos Sec-Fetch-*;
+  // para eles a requisição parece uma navegação normal (mesma tática do alvo).
+  for (const [index, provider] of spoofProviders.entries()) {
+    rules.push({
+      id: base + 50 + index,
+      priority: 1,
+      action: {
+        type: 'modifyHeaders',
+        requestHeaders: [
+          { header: 'Sec-Fetch-Dest', operation: 'set', value: 'document' },
+          { header: 'Sec-Fetch-Site', operation: 'set', value: 'same-origin' },
+          { header: 'Sec-Fetch-Mode', operation: 'set', value: 'navigate' },
+          { header: 'Sec-Fetch-User', operation: 'set', value: '?1' },
+          { header: 'Upgrade-Insecure-Requests', operation: 'set', value: '1' }
+        ]
+      },
+      condition: {
+        tabIds: [tabId],
+        resourceTypes: ['sub_frame'],
+        requestDomains: [new URL(provider.origin).hostname]
+      }
+    });
+  }
+
   const existing = await chrome.declarativeNetRequest.getSessionRules();
   const stale = existing.map((rule) => rule.id).filter((id) => id >= base && id < base + 100);
   if (stale.length) await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: stale });
