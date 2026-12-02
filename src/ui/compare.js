@@ -43,7 +43,8 @@ function setStatus(text, tone = '') {
 }
 
 function setHint(text) {
-  $('hint').textContent = text;
+  const node = $('hint');
+  if (node) node.textContent = text;
 }
 
 /* ------------------------------------------------------------------ chips */
@@ -213,7 +214,7 @@ function renderPanel(providerId, patch) {
   Object.assign(panel, patch);
   const status = panel.status || 'idle';
   panel.dot.dataset.state = status;
-  const labels = { idle: 'ociosa', pending: 'na fila', running: 'enviando', capturing: 'capturando', done: 'pronta', error: 'falhou' };
+  const labels = { idle: 'aguardando', pending: 'na fila', running: 'enviando', capturing: 'capturando', done: 'carregada', error: 'falhou' };
   panel.stateLabel.textContent = labels[status] || status;
   if (panel.text) {
     panel.info.textContent = `${panel.text.length.toLocaleString('pt-BR')} caracteres`;
@@ -609,7 +610,18 @@ async function init() {
     return false;
   });
 
-  $('run').addEventListener('click', () => runComparison('iframe'));
+  $('composer').addEventListener('submit', (event) => {
+    event.preventDefault();
+    runComparison('iframe');
+  });
+  $('modelsToggle').addEventListener('click', () => {
+    const panel = $('modelsPanel');
+    panel.hidden = !panel.hidden;
+  });
+  $('analysisToggle').addEventListener('click', () => {
+    const drawer = $('analysisDrawer');
+    drawer.open = !drawer.open;
+  });
   $('runTabs').addEventListener('click', () => runComparison('tabs'));
   $('analyze').addEventListener('click', analyze);
   $('favorite').addEventListener('click', toggleRunFavorite);

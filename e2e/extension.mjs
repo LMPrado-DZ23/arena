@@ -12,6 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createRelay } from '../relay/server.js';
+import { PROVIDERS } from '../src/core/catalog.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -120,7 +121,7 @@ async function main() {
     });
 
     await page.goto(`chrome-extension://${id}/ui/compare.html`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#chips .chip', { timeout: 10000 });
+    await page.waitForSelector('#chips .chip', { state: 'attached', timeout: 10000 });
 
     const chips = await page.locator('#chips .chip').count();
     assert.equal(chips, 24, `esperava 24 chips, veio ${chips}`);
@@ -130,12 +131,19 @@ async function main() {
     assert.ok(panels >= 1 && panels <= 9, `paineis fora do limite: ${panels}`);
     pass('paineis montados', `${panels} paineis`);
 
+    const panelIds = await page
+      .locator('#panels .panel')
+      .evaluateAll((nodes) => nodes.map((node) => node.dataset.provider));
+    const catalog = new Map(PROVIDERS.map((provider) => [provider.id, provider]));
+    const expectedFrames = panelIds.filter((id) => catalog.get(id)?.embed !== false).length;
     const frames = await page.locator('#panels iframe').count();
-    assert.equal(frames, panels, 'todo painel deveria ter iframe no modo padrao');
-    pass('iframes criados', `${frames}`);
+    assert.equal(frames, expectedFrames, `paineis embutiveis deveriam ter iframe (${expectedFrames}), veio ${frames}`);
+    pass('iframes criados', `${frames} de ${panels} (os demais abrem em aba)`);
 
     // Alternar uma plataforma muda o numero de paineis.
     const before = await page.locator('#panels .panel').count();
+    await page.click('#modelsToggle');
+    await page.waitForTimeout(200);
     await page.locator('#chips .chip').nth(5).click();
     await page.waitForTimeout(300);
     const after = await page.locator('#panels .panel').count();

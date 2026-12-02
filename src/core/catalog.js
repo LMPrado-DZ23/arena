@@ -86,6 +86,7 @@ const VERIFIED_IDS = new Set([
  * Para elas o comparador abre uma aba e roda a automação lá.
  */
 const NO_EMBED_IDS = new Set([
+  'claude',
   'deepseek',
   'doubao',
   'metaso',
