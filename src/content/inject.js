@@ -331,7 +331,22 @@
     const state = { editor: null, prompt: String(prompt || ''), lastSubmit: '', warnings: [] };
 
     try {
-      const baseline = pickLargest(readCandidates(config.capture || {}));
+      const baselineList = readCandidates(config.capture || {})
+        .map((candidate) => String(candidate.text || '').trim())
+        .filter(Boolean);
+      const baselineSet = new Set(baselineList);
+      const baselineLongest = baselineList.sort((a, b) => b.length - a.length)[0] || '';
+
+      // O que conta como resposta nova: texto que nao existia antes e que nao seja
+      // apenas a resposta anterior ainda na tela (o caso da segunda pergunta).
+      const freshPart = (value) => {
+        const text = String(value || '').trim();
+        if (!text) return '';
+        if (baselineSet.has(text)) return '';
+        if (baselineLongest && text.startsWith(baselineLongest)) return text.slice(baselineLongest.length).trim();
+        if (baselineLongest && text.length <= baselineLongest.length && baselineLongest.includes(text)) return '';
+        return text;
+      };
 
       for (const step of config.steps || []) {
         await runStep(step, state);
@@ -346,14 +361,18 @@
 
       while (Date.now() - startedAt < captureMs) {
         await sleep(pollMs);
-        const text = pickLargest(readCandidates(config.capture || {}));
-        if (!text || (baseline && text === baseline)) continue;
-        if (text.length > best.length) best = text;
+        let fresh = '';
+        for (const candidate of readCandidates(config.capture || {})) {
+          const part = freshPart(candidate.text);
+          if (part.length > fresh.length) fresh = part;
+        }
+        if (!fresh) continue;
+        if (fresh.length > best.length) best = fresh;
 
-        if (text === last) stable += 1;
+        if (fresh === last) stable += 1;
         else {
           stable = 0;
-          last = text;
+          last = fresh;
         }
 
         if (Date.now() - lastReport > 1500) {

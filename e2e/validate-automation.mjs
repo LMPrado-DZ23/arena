@@ -136,7 +136,7 @@ async function readAnswer(page, capture) {
   );
 }
 
-async function validate(browser, provider) {
+async function validate(browser, provider, cdpMode = false) {
   const startedAt = Date.now();
   const { input, submitSelectors, success, capture } = plan(provider);
   const record = {
@@ -150,12 +150,14 @@ async function validate(browser, provider) {
     durationMs: 0
   };
 
-  const context = await browser.newContext({
+  const context = cdpMode
+    ? browser.contexts()[0]
+    : await browser.newContext({
     locale: 'pt-BR',
     viewport: { width: 1280, height: 900 },
-    userAgent:
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
-  });
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
+      });
   const page = await context.newPage();
 
   try {
@@ -205,7 +207,7 @@ async function validate(browser, provider) {
     record.notes.push(message.slice(0, 200));
   } finally {
     record.durationMs = Date.now() - startedAt;
-    await context.close().catch(() => {});
+    if (!cdpArg) await context.close().catch(() => {});
   }
   return record;
 }
@@ -224,16 +226,20 @@ async function pool(items, limit, worker) {
   return results;
 }
 
+const cdpArg = process.argv.find((arg) => arg.startsWith('--cdp='));
+const onlyArg = process.argv.find((arg) => arg.startsWith('--ids='));
+
 async function main() {
   await mkdir(dirname(outFile), { recursive: true });
-  const targets = PROVIDERS.filter((provider) => provider.verified);
+  const only = onlyArg ? new Set(onlyArg.slice(6).split(',')) : null;
+  const targets = PROVIDERS.filter((provider) => provider.verified && (!only || only.has(provider.id)));
   console.log(`validando automação em ${targets.length} plataformas…`);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = cdpArg ? await chromium.connectOverCDP(cdpArg.slice(6)) : await chromium.launch({ headless: true });
   const started = Date.now();
   let results;
   try {
-    results = await pool(targets, CONCURRENCY, (provider) => validate(browser, provider));
+    results = await pool(targets, CONCURRENCY, (provider) => validate(browser, provider, Boolean(cdpArg)));
   } finally {
     await browser.close();
   }

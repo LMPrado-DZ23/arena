@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-02T22:09:22.224Z",
+  "checkedAt": "2026-12-02T23:23:27.554Z",
   "prompt": "Responda apenas: ok",
-  "total": 15,
-  "answered": 4,
-  "sentNoAnswer": 11,
-  "failed": 0,
-  "elapsedMs": 537189,
+  "total": 3,
+  "answered": 0,
+  "sentNoAnswer": 2,
+  "failed": 1,
+  "elapsedMs": 108615,
   "results": [
     {
       "id": "chatgpt",
@@ -17,7 +17,7 @@
       "notes": [
         "envio aceito, mas nenhum texto apareceu nos seletores de captura"
       ],
-      "durationMs": 87322
+      "durationMs": 85353
     },
     {
       "id": "gemini",
@@ -29,155 +29,19 @@
       "notes": [
         "envio aceito, mas nenhum texto apareceu nos seletores de captura"
       ],
-      "durationMs": 88123
-    },
-    {
-      "id": "grok",
-      "name": "Grok",
-      "status": "sent-no-answer",
-      "strategy": "button",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 85813
-    },
-    {
-      "id": "metaso",
-      "name": "Metaso",
-      "status": "answered",
-      "strategy": "enter",
-      "chars": 17,
-      "preview": "一觉醒来，全球做短剧的速度快了十倍",
-      "notes": [],
-      "durationMs": 23509
-    },
-    {
-      "id": "yiyan",
-      "name": "Yiyan",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 2,
-      "preview": "ok",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 92123
-    },
-    {
-      "id": "yuanbao",
-      "name": "Yuanbao",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 88396
-    },
-    {
-      "id": "arena",
-      "name": "Arena",
-      "status": "answered",
-      "strategy": "enter",
-      "chars": 19,
-      "preview": "Responda apenas: ok",
-      "notes": [],
-      "durationMs": 13994
-    },
-    {
-      "id": "kimi",
-      "name": "Kimi",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 87926
-    },
-    {
-      "id": "qianwen",
-      "name": "Qianwen",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 86088
-    },
-    {
-      "id": "qwen",
-      "name": "Qwen",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 84926
-    },
-    {
-      "id": "xiaohongshu",
-      "name": "Xiaohongshu",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 89035
+      "durationMs": 85823
     },
     {
       "id": "perplexity",
       "name": "Perplexity",
-      "status": "sent-no-answer",
+      "status": "error",
       "strategy": "enter",
       "chars": 0,
       "preview": "",
       "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
+        "page.evaluate: Execution context was destroyed, most likely because of a navigation"
       ],
-      "durationMs": 84620
-    },
-    {
-      "id": "zai",
-      "name": "Z.ai",
-      "status": "answered",
-      "strategy": "button",
-      "chars": 28,
-      "preview": "Connect IM GLM-5.3-Flash Max",
-      "notes": [],
-      "durationMs": 14679
-    },
-    {
-      "id": "mistral",
-      "name": "Mistral",
-      "status": "sent-no-answer",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
-      ],
-      "durationMs": 85732
-    },
-    {
-      "id": "minimax",
-      "name": "MiniMax",
-      "status": "answered",
-      "strategy": "enter",
-      "chars": 39,
-      "preview": "Responda apenas: ok M3.1-Flash default",
-      "notes": [],
-      "durationMs": 15199
+      "durationMs": 23127
     }
   ]
 }

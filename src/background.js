@@ -322,9 +322,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return;
         }
         const job = Object.values(state.jobs)
-          .filter((candidate) => candidate.status === 'running' && candidate.panels[provider.id])
-          .sort((a, b) => a.createdAt - b.createdAt)[0];
-        if (!job || job.panels[provider.id].started) {
+          .filter((candidate) => candidate.status === 'running' && candidate.panels[provider.id] && !candidate.panels[provider.id].started)
+          .sort((a, b) => b.createdAt - a.createdAt)[0];
+        if (!job) {
           sendResponse({ job: null });
           return;
         }
