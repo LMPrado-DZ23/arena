@@ -71,7 +71,7 @@ async function main() {
     assert.equal(await home.title(), 'Arena', 'titulo da home deveria ser Arena');
 
     const models = await home.locator('#models .tile[data-id]').count();
-    assert.equal(models, 24, `esperava 24 modelos, veio ${models}`);
+    assert.equal(models, PROVIDERS.length, `esperava ${PROVIDERS.length} modelos, veio ${models}`);
     const agents = await home.locator('#agents .tile').count();
     assert.equal(agents, 8, `esperava 8 agentes, veio ${agents}`);
     const navs = await home.locator('.sidebar .nav-item').count();
@@ -124,8 +124,8 @@ async function main() {
     await page.waitForSelector('#chips .chip', { state: 'attached', timeout: 10000 });
 
     const chips = await page.locator('#chips .chip').count();
-    assert.equal(chips, 24, `esperava 24 chips, veio ${chips}`);
-    pass('24 plataformas no seletor');
+    assert.equal(chips, PROVIDERS.length, `esperava ${PROVIDERS.length} chips, veio ${chips}`);
+    pass(`${PROVIDERS.length} plataformas no seletor`);
 
     const panels = await page.locator('#panels .panel').count();
     assert.ok(panels >= 1 && panels <= 9, `paineis fora do limite: ${panels}`);
@@ -181,7 +181,7 @@ async function main() {
     pass('favoritar execucao pelo comparador');
 
     // A liberacao de enquadramento tem que existir e ser estreita.
-    // Cada aba do comparador registra seu proprio conjunto de 24 regras; o
+    // Cada aba do comparador registra seu proprio conjunto de regras; o
     // numero absoluto depende de quantas abas ficaram abertas.
     await page.waitForTimeout(400);
     const rules = await worker.evaluate(async () => chrome.declarativeNetRequest.getSessionRules());
@@ -203,10 +203,10 @@ async function main() {
     await options.goto(`chrome-extension://${id}/ui/options.html`, { waitUntil: 'domcontentloaded' });
     await options.waitForSelector('#providers .provider', { timeout: 10000 });
     const providers = await options.locator('#providers .provider').count();
-    assert.equal(providers, 24, `esperava 24 checkboxes, veio ${providers}`);
+    assert.equal(providers, PROVIDERS.length, `esperava ${PROVIDERS.length} checkboxes, veio ${providers}`);
     assert.ok(await options.locator('.sidebar').isVisible(), 'opcoes sem sidebar');
     assert.match(String(await options.locator('.page-title').textContent()), /Configura/);
-    pass('24 plataformas nas opcoes');
+    pass(`${PROVIDERS.length} plataformas nas opcoes`);
 
     const presets = await options.locator('#apiPreset option').count();
     assert.ok(presets >= 6, `presets insuficientes: ${presets}`);
@@ -220,7 +220,7 @@ async function main() {
     await tasks.goto(`chrome-extension://${id}/ui/tasks.html`, { waitUntil: 'domcontentloaded' });
     await tasks.waitForSelector('#taskProviders .provider', { timeout: 10000 });
     const providerBoxes = await tasks.locator('#taskProviders .provider').count();
-    assert.equal(providerBoxes, 24, `esperava 24 modelos na tarefa, veio ${providerBoxes}`);
+    assert.equal(providerBoxes, PROVIDERS.length, `esperava ${PROVIDERS.length} modelos na tarefa, veio ${providerBoxes}`);
 
     await tasks.fill('#taskPrompt', 'Qual o melhor banco digital para PJ hoje?');
     await tasks.fill('#taskEmail', 'dono@exemplo.com');
