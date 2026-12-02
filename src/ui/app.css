@@ -61,11 +61,8 @@ html, body {
 .sidebar-logo {
   width: 30px; height: 30px;
   border-radius: 8px;
-  display: grid; place-items: center;
-  background: linear-gradient(135deg, #ff4d4d 0 33%, #f5c518 33% 66%, #2f8f4e 66%);
-  color: #fff;
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 0.3px;
+  object-fit: cover;
+  display: block;
 }
 
 .nav { display: flex; flex-direction: column; gap: 2px; }

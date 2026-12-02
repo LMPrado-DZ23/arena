@@ -1,6 +1,6 @@
 {
   "name": "arena-dz23",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "private": true,
   "description": "Extensão MV3 própria para comparar respostas de 24 IAs lado a lado: automação declarativa, captura, análise BYOK e GEO analytics.",
   "license": "MIT",

@@ -19,6 +19,7 @@
 
 import { buildRequest } from '../src/core/analyze.js';
 import { sendEmail } from './mailer.js';
+import { verifyGoogleIdToken } from './google.js';
 import { createCheckoutSession, createPortalSession, planFromEvent, verifyStripeSignature } from './billing.js';
 import {
   createToken,
@@ -287,6 +288,38 @@ export function createApp(deps) {
     try {
       if (path === '/healthz' && req.method === 'GET') {
         send(json(200, { ok: true, service: 'arena', version, time: new Date().toISOString() }));
+        return;
+      }
+
+      if (path === '/v1/auth/google' && req.method === 'POST') {
+        if (rateLimited(req.socket.remoteAddress || 'unknown')) {
+          send(fail(429, 'rate_limited', 'tente de novo em um minuto'));
+          return;
+        }
+        const { value, invalid, tooLarge } = await readBody(req);
+        if (tooLarge) {
+          send(fail(413, 'too_large', 'corpo grande demais'));
+          return;
+        }
+        if (invalid || !value) {
+          send(fail(400, 'invalid_json', 'corpo inválido'));
+          return;
+        }
+        try {
+          const profile = await verifyGoogleIdToken(value.idToken, { fetchImpl });
+          let user = store.findUserByEmail(profile.email);
+          if (!user) {
+            user = await store.createUser({
+              email: profile.email,
+              passwordHash: `google:${profile.subject || profile.email}`
+            });
+          }
+          const token = createToken();
+          await store.createSession(user.id, { tokenHash: tokenHash(token), expiresAt: sessionExpiry() });
+          send(json(200, { token, user: store.publicUser(user) }));
+        } catch (error) {
+          send(fail(error.status || 401, error.code || 'invalid_token', String(error.message || error)));
+        }
         return;
       }
 

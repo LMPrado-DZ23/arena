@@ -7,3 +7,6 @@ server/.data/
 
 .vercel
 .vercel/
+
+.vercel
+.env*

@@ -1,4 +1,5 @@
 import { PROVIDERS } from '../core/catalog.js';
+import { BRAND } from '../core/brand.js';
 import { PRESETS, detectProtocol, isHttpUrl } from '../core/analyze.js';
 import { plural } from '../core/ptbr.js';
 import {
@@ -210,6 +211,7 @@ async function refreshAccount() {
 
   $('accountLogin').hidden = signedIn;
   $('accountRegister').hidden = signedIn;
+  $('accountGoogle').hidden = signedIn;
   $('accountLogout').hidden = !signedIn;
   $('accountSync').hidden = !signedIn;
   $('accountUpgrade').hidden = true;
@@ -241,8 +243,43 @@ async function refreshAccount() {
   }
 }
 
-async function doAuth(kind) {
-  const email = $('accountEmail').value.trim();
+async function googleLogin() {
+  if (!chrome.identity?.launchWebAuthFlow) {
+    accountStatus('Login com Google indisponível nesta versão do Chrome.', 'error');
+    return;
+  }
+  const redirectUri = chrome.identity.getRedirectURL();
+  const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  url.searchParams.set('client_id', BRAND.googleClientId);
+  url.searchParams.set('response_type', 'id_token');
+  url.searchParams.set('redirect_uri', redirectUri);
+  url.searchParams.set('scope', 'openid email profile');
+  url.searchParams.set('nonce', crypto.randomUUID());
+  url.searchParams.set('prompt', 'select_account');
+
+  accountStatus('Abrindo login do Google…');
+  try {
+    const responseUrl = await chrome.identity.launchWebAuthFlow({ url: url.toString(), interactive: true });
+    if (!responseUrl) throw new Error('login cancelado');
+    const params = new URLSearchParams(new URL(responseUrl).hash.slice(1));
+    const idToken = params.get('id_token');
+    if (!idToken) throw new Error('Google não devolveu id_token');
+
+    const payload = await requestJson('/v1/auth/google', {
+      method: 'POST',
+      baseUrl: settings.backendBase,
+      body: { idToken }
+    });
+    session = normalizeSession(payload);
+    await saveSession(session);
+    accountStatus('Sessão iniciada com o Google.', 'ok');
+    await refreshAccount();
+  } catch (error) {
+    accountStatus(String(error?.message || error), 'error');
+  }
+}
+
+async function doAuth(kind) {  const email = $('accountEmail').value.trim();
   const password = $('accountPassword').value;
   const issues = validateCredentials(email, password);
   if (issues.length) {
@@ -347,6 +384,7 @@ async function init() {
     setStatus('Histórico apagado.', 'ok');
   });
   $('accountLogin').addEventListener('click', () => doAuth('login'));
+  $('accountGoogle').addEventListener('click', googleLogin);
   $('accountRegister').addEventListener('click', () => doAuth('register'));
   $('accountLogout').addEventListener('click', doLogout);
   $('accountSync').addEventListener('click', doSyncFavorites);
