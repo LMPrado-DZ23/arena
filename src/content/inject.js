@@ -367,6 +367,9 @@
           if (part.length > fresh.length) fresh = part;
         }
         if (!fresh) continue;
+        const promptText = String(prompt || '').trim();
+        if (promptText && fresh.startsWith(promptText)) fresh = fresh.slice(promptText.length).trim();
+        if (!fresh) continue;
         if (fresh.length > best.length) best = fresh;
 
         if (fresh === last) stable += 1;

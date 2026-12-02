@@ -120,13 +120,13 @@ export const PROVIDERS = [
     region: 'US',
     type: 'assistant',
     steps: chatSteps(
-      ['#prompt-textarea', 'textarea[name="prompt"]', 'div[contenteditable="true"]'],
-      ['button[data-testid="send-button"]', 'button[aria-label*="Send" i]'],
+      ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea[name="prompt"]', 'div[contenteditable="true"]'],
+      ['button[data-testid="composer-send-button"]', 'button[data-testid="send-button"]', 'button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]'],
       { successSelector: ['[data-message-author-role="user"]'] }
     ),
     capture: capture(
-      ['[data-message-author-role="assistant"]'],
-      ['[class*="MarkdownRoot"]', '.markdown.prose', '.markdown', 'div.whitespace-pre-wrap']
+      ['[data-message-author-role="assistant"]', 'article', 'main'],
+      ['[class*="MarkdownRoot"]', '.markdown.prose', '.markdown', 'div.whitespace-pre-wrap', 'p']
     ),
     share: {
       trigger: ['button[aria-label="Share"]', 'button[aria-label*="share" i]'],
@@ -143,10 +143,13 @@ export const PROVIDERS = [
     type: 'assistant',
     steps: chatSteps(
       ['rich-textarea div[contenteditable="true"]', 'div.ql-editor', 'div[contenteditable="true"]'],
-      ['button[aria-label*="Send" i]', 'button.send-button'],
+      ['button[aria-label*="Send" i]', 'button[aria-label*="Enviar" i]', 'button.send-button'],
       { successSelector: ['user-query', '[class*="user-query"]'] }
     ),
-    capture: capture(['model-response', 'message-content'], ['.markdown', '[class*="markdown"]', 'message-content'])
+    capture: capture(
+      ['model-response', 'structured-content-container.model-response-text', 'message-content'],
+      ['.markdown', '[class*="markdown"]', 'message-content', 'p']
+    )
   }),
   site({
     id: 'grok',
@@ -197,7 +200,10 @@ export const PROVIDERS = [
       ['textarea#chat-input', 'textarea'],
       ['div[role="button"][aria-label*="send" i]', 'button[type="submit"]']
     ),
-    capture: capture(['[class*="ds-markdown"]', '[class*="message"]'], ['.ds-markdown', '[class*="markdown"]']),
+    capture: capture(
+      ['div.ds-markdown.ds-assistant-message-main-content', 'div.ds-markdown', '[class*="ds-message"]'],
+      ['div.ds-markdown-paragraph', '.ds-markdown', 'p']
+    ),
     share: {
       trigger: ['button[aria-label*="share" i]', '[class*="share"]'],
       linkSelector: ['button[aria-label*="copy" i]'],

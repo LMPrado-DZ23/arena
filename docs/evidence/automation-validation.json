@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-02T23:23:27.554Z",
+  "checkedAt": "2026-12-02T23:35:24.667Z",
   "prompt": "Responda apenas: ok",
-  "total": 3,
+  "total": 2,
   "answered": 0,
-  "sentNoAnswer": 2,
+  "sentNoAnswer": 1,
   "failed": 1,
-  "elapsedMs": 108615,
+  "elapsedMs": 94617,
   "results": [
     {
       "id": "chatgpt",
       "name": "ChatGPT",
-      "status": "sent-no-answer",
-      "strategy": "enter",
+      "status": "no-input",
+      "strategy": "",
       "chars": 0,
       "preview": "",
       "notes": [
-        "envio aceito, mas nenhum texto apareceu nos seletores de captura"
+        "sem input"
       ],
-      "durationMs": 85353
+      "durationMs": 16549
     },
     {
       "id": "gemini",
@@ -29,19 +29,7 @@
       "notes": [
         "envio aceito, mas nenhum texto apareceu nos seletores de captura"
       ],
-      "durationMs": 85823
-    },
-    {
-      "id": "perplexity",
-      "name": "Perplexity",
-      "status": "error",
-      "strategy": "enter",
-      "chars": 0,
-      "preview": "",
-      "notes": [
-        "page.evaluate: Execution context was destroyed, most likely because of a navigation"
-      ],
-      "durationMs": 23127
+      "durationMs": 94493
     }
   ]
 }
