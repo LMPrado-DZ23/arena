@@ -1,1 +1,1 @@
-﻿[{"id":"deepseek","mode":"tab","runs":[{"status":"done","chars":168},{"status":"done","chars":168}],"note":"mesmo tamanho: textos provavelmente iguais, nao verificado"}]
+﻿[{"id":"deepseek","mode":"tab","runs":[{"status":"done","chars":168,"hash":963158554},{"status":"done","chars":168,"hash":963158554}],"note":"hashes iguais: segunda rodada devolve a mesma resposta (nao verificada)"}]
