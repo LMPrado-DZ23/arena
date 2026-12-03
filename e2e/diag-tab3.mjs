@@ -14,7 +14,7 @@ const out=await p.evaluate(async()=>{
   const store=await import('/core/store.js');
   const runs=await store.listRuns();
   const run=runs[0];
-  return {diag:(diagLog||[]).map(e=>e.type+':'+(e.href||e.jobId||'')).slice(-6), panel:run?{status:run.panels[0]?.status,len:(run.panels[0]?.text||'').length}:null};
+  return {diag:(diagLog||[]).map(e=>e.type+(e.step?(':'+e.step):(e.href?(':'+String(e.href).slice(8,40)):''))).slice(-20), panel:run?{status:run.panels[0]?.status,len:(run.panels[0]?.text||'').length}:null};
 });
 console.log('OUT='+JSON.stringify(out));
 await ctx.close();
