@@ -1,0 +1,12 @@
+﻿import { chromium } from 'playwright';
+const r='D:/IA-Workspace/Deepseek/projects/ai-compare-replica';
+const ctx=await chromium.launchPersistentContext(r+'/.tmp/pw-profile',{headless:false,args:[`--disable-extensions-except=${r}/dist`,`--load-extension=${r}/dist`,'--no-first-run']});
+const w=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:15000});
+const id=new URL(w.url()).host;
+const p=await ctx.newPage();
+await p.goto(`chrome-extension://${id}/ui/compare.html?providers=gemini`,{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(8000);
+await p.evaluate(()=>{const m=document.getElementById('modelsPanel');m.removeAttribute('hidden');document.getElementById('prompt').value='teste aba';const b=document.getElementById('runTabs');b.disabled=false;b.click();});
+await p.waitForTimeout(8000);
+console.log('PAGES='+JSON.stringify(ctx.pages().map(x=>x.url().slice(0,50))));
+await ctx.close();
