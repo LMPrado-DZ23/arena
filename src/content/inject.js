@@ -546,10 +546,18 @@
   });
 
   // Plano B: a pagina carregou depois do job (aba propria, iframe tardio).
-  chrome.runtime.sendMessage({ type: 'CS_HELLO', href: window.location.href }, (response) => {
-    if (chrome.runtime.lastError || !response?.job) return;
-    runJob(response.job);
-  });
+  let helloAttempts = 0;
+  const askForJob = () => {
+    helloAttempts += 1;
+    chrome.runtime.sendMessage({ type: 'CS_HELLO', href: window.location.href }, (response) => {
+      if (!chrome.runtime.lastError && response?.job) {
+        runJob(response.job);
+        return;
+      }
+      if (helloAttempts < 15) setTimeout(askForJob, 2000);
+    });
+  };
+  askForJob();
 })();
 // Avisa o comparador que esta pagina (iframe) carregou de verdade.
 try {

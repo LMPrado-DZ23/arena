@@ -8,7 +8,7 @@ await p.goto(`chrome-extension://${id}/ui/compare.html?providers=gemini`,{waitUn
 await p.waitForTimeout(8000);
 await p.evaluate(()=>{const m=document.getElementById('modelsPanel');m.removeAttribute('hidden');m.style.display='block';document.getElementById('prompt').value='Responda apenas: diag tab';});
 await p.evaluate(()=>document.getElementById('runTabs').click());
-await p.waitForTimeout(25000);
+await p.waitForTimeout(65000);
 const out=await p.evaluate(async()=>{
   const {diagLog}=await chrome.storage.local.get('diagLog');
   const store=await import('/core/store.js');
@@ -18,3 +18,4 @@ const out=await p.evaluate(async()=>{
 });
 console.log('OUT='+JSON.stringify(out));
 await ctx.close();
+
