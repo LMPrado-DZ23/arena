@@ -222,7 +222,7 @@ async function createJob(prompt, providerIds, file = null) {
 }
 
 async function openProviderTabs(prompt, providerIds) {
-  diag('TAB_OPEN_START', { ids });
+  diag('TAB_OPEN_START', { ids: providerIds });
 
   let opened = 0;
   for (const providerId of providerIds) {
