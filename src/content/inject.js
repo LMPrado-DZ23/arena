@@ -331,8 +331,6 @@
     } else {
       element = firstVisible(step.selectors);
     }
-    const unused = step.action === 'waitFor' ? null : null;
-      : firstVisible(step.selectors);
 
     if (!element) throw new Error(`${step.action}: elemento nao encontrado`);
 

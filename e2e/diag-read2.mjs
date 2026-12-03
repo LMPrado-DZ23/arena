@@ -1,0 +1,16 @@
+﻿import { chromium } from 'playwright';
+const r='D:/IA-Workspace/Deepseek/projects/ai-compare-replica';
+const ctx=await chromium.launchPersistentContext(r+'/.tmp/pw-profile',{headless:false,args:[`--disable-extensions-except=${r}/dist`,`--load-extension=${r}/dist`,'--no-first-run']});
+const w=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:15000});
+const id=new URL(w.url()).host;
+const p=await ctx.newPage();
+await p.goto(`chrome-extension://${id}/ui/compare.html?providers=gemini`,{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(9000);
+await p.evaluate(()=>{const m=document.getElementById('modelsPanel');m.removeAttribute('hidden');m.style.display='block';document.getElementById('prompt').value='Responda apenas: teste diag';});
+await p.evaluate(()=>document.getElementById('runTabs').click());
+await p.waitForTimeout(18000);
+const o=await ctx.newPage();
+await o.goto(`chrome-extension://${id}/ui/options.html`,{waitUntil:'domcontentloaded'});
+const log=await o.evaluate(async()=>{const {diagLog}=await chrome.storage.local.get('diagLog');return diagLog||[];});
+console.log('DIAG='+JSON.stringify(log).slice(0,600));
+await ctx.close();
