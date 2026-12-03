@@ -391,6 +391,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       case 'CS_PROGRESS':
       case 'CS_DONE': {
+        if (message.meta?.step) diag('CS_STEP', { id: message.providerId, step: message.meta.step });
         const job = state.jobs[message.jobId];
         if (!job) {
           sendResponse({ ok: false });
