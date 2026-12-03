@@ -20,6 +20,8 @@ import {
   toggleFavoriteRun
 } from '../core/store.js';
 
+import { applyTranslations } from '../core/i18n.js';
+
 const $ = (id) => document.getElementById(id);
 
 /** @type {{settings: any, selected: Set<string>, jobId: string|null, panels: Map<string, any>, run: any, analyzing: boolean}} */
