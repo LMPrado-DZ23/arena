@@ -302,8 +302,14 @@ export const PROVIDERS = [
     origin: 'https://kimi.com',
     region: 'CN',
     type: 'assistant',
-    steps: chatSteps(['div[contenteditable="true"]', 'textarea'], ['button[type="submit"]']),
-    capture: capture(['[class*="segment-content"]', '[class*="message"]'], ['[class*="markdown"]', '.markdown']),
+    steps: chatSteps(
+      ['div[contenteditable="true"]', 'textarea'],
+      ['button[type="submit"]', 'button[aria-label*="Send" i]', 'button[aria-label*="发送"]']
+    ),
+    capture: capture(
+      ['[class*="segment-content"]', '[class*="markdown"]', '[class*="message"]'],
+      ['[class*="markdown"]', '.markdown', 'p']
+    ),
     share: {
       trigger: ['[class*="share"]', 'button[aria-label*="分享"]'],
       linkSelector: ['[class*="copy"]'],

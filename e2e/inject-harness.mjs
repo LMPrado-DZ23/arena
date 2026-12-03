@@ -76,7 +76,7 @@ for (const id of ids) {
         { jobId, prompt, configs, id }
       );
 
-      const deadline = Date.now() + 90000;
+      const deadline = Date.now() + 150000;
       while (Date.now() < deadline) {
         await page.waitForTimeout(1500);
         const done = await page.evaluate(() =>

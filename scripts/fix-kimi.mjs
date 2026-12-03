@@ -1,0 +1,11 @@
+﻿import { readFile, writeFile } from 'node:fs/promises';
+const root = 'D:\\IA-Workspace\\Deepseek\\projects\\ai-compare-replica';
+const c = root + '\\src\\core\\catalog.js';
+let t = await readFile(c, 'utf8');
+t = t.replace("steps: chatSteps(['div[contenteditable=\"true\"]', 'textarea'], ['button[type=\"submit\"]']),\n    capture: capture(['[class*=\"segment-content\"]', '[class*=\"message\"]'], ['[class*=\"markdown\"]', '.markdown']),", "steps: chatSteps(\n      ['div[contenteditable=\"true\"]', 'textarea'],\n      ['button[type=\"submit\"]', 'button[aria-label*=\"Send\" i]', 'button[aria-label*=\"发送\"]']\n    ),\n    capture: capture(\n      ['[class*=\"segment-content\"]', '[class*=\"markdown\"]', '[class*=\"message\"]'],\n      ['[class*=\"markdown\"]', '.markdown', 'p']\n    ),");
+await writeFile(c, t, 'utf8');
+const h = root + '\\e2e\\inject-harness.mjs';
+let s = await readFile(h, 'utf8');
+s = s.replace('const deadline = Date.now() + 90000;', 'const deadline = Date.now() + 150000;');
+await writeFile(h, s, 'utf8');
+console.log('kimi + deadline');
