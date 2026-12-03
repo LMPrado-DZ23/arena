@@ -11,7 +11,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 143,
     "failure": ""
   },
@@ -23,7 +23,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 150,
     "failure": ""
   },
@@ -35,7 +35,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:36:19.152Z",
+    "runCheckedAt": "2026-12-03T02:38:27.516Z",
     "chars": 0,
     "failure": "sem resposta utilizavel (best=0, baseline=0, cands=0)"
   },
@@ -55,8 +55,8 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
-    "chars": 280,
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
+    "chars": 292,
     "failure": ""
   },
   "dots": {
@@ -83,7 +83,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 0,
     "failure": "sem captura"
   },
@@ -135,7 +135,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 0,
     "failure": "sem captura"
   },
@@ -155,7 +155,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 0,
     "failure": "sem resposta utilizavel (best=0, baseline=10, cands=5)"
   },
@@ -191,7 +191,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 178,
     "failure": ""
   },
@@ -203,8 +203,8 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
-    "chars": 159,
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
+    "chars": 5,
     "failure": ""
   },
   "zai": {
@@ -215,7 +215,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (1 de 2)",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 28,
     "failure": "segunda rodada falhou"
   },
@@ -235,7 +235,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:36:19.155Z",
+    "runCheckedAt": "2026-12-03T02:38:27.518Z",
     "chars": 0,
     "failure": "waitFor: elemento nao encontrado"
   }

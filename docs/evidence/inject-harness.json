@@ -51,7 +51,7 @@
     "id": "poe",
     "first": {
       "ok": true,
-      "text": "22:18",
+      "text": "23:37",
       "error": "",
       "meta": {
         "submit": "button (sem confirmacao)",
@@ -61,7 +61,7 @@
     },
     "second": {
       "ok": true,
-      "text": "Fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz do Sol para transformar água e gás carbônico em açúcares, liberando oxigênio.",
+      "text": "23:38",
       "error": "",
       "meta": {
         "submit": "button",
@@ -74,7 +74,7 @@
       "editor": "",
       "turns": 0,
       "articles": 0,
-      "tail": "s moléculas da atmosfera espalham mais a luz azul do Sol do que as outras cores, fazendo-a chegar aos nossos olhos de todas as direções.\n\n22:18\n\nAssistant - Poe"
+      "tail": "\n\n23:37\nMensagem de Assistant\n\nAssistant\n\nO céu é azul porque as moléculas do ar espalham mais a luz azul do Sol do que as outras cores.\n\n23:37\n\nAssistant - Poe"
     }
   },
   {
@@ -141,7 +141,7 @@
     "id": "deepseek",
     "first": {
       "ok": true,
-      "text": "We need answer in Portuguese one sentence explain why sky blue. Need concise. Rayleigh scattering: sunlight interacts with atmospheric molecules, shorter blue wavelengths scatter more than longer red, reaching eyes from all directions. One sentence.",
+      "text": "We need answer in Portuguese one sentence explain why sky blue. Need concise. Explain Rayleigh scattering: sunlight interacts with molecules, shorter blue wavelengths scatter more across sky. One sentence. Ensure accurate: blue scattered more than red by small atmospheric molecules. \"O céu é azul porque a luz solar, ao atravessar a atmosfera, é espalhada pelas moléculas de ar, e comprimentos de onda curtos (azul) se espalham muito mais que os longos (vermelho), enchendo o céu com luz azul.\" One sentence.",
       "error": "",
       "meta": {
         "submit": "enter (sem confirmacao)",
@@ -151,7 +151,7 @@
     },
     "second": {
       "ok": true,
-      "text": "We need answer in Portuguese one sentence explaining photosynthesis. Need concise. Need maybe mention plants algae some bacteria convert light energy into chemical energy using CO2 and water producing glucose and oxygen. One sentence. Ensure \"em uma frase\". Provide only sentence.",
+      "text": "We need answer in Portuguese one sentence explaining photosynthesis. Need concise. Ensure one sentence. Could say \"A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias convertem luz solar, água e gás carbônico em glicose e oxigênio.\" That's one sentence. Need answer only.",
       "error": "",
       "meta": {
         "submit": "enter",
@@ -164,7 +164,7 @@
       "editor": "",
       "turns": 0,
       "articles": 0,
-      "tail": "imento de onda) do que as outras cores, fazendo essa luz chegar aos nossos olhos vindas de todas as direções.\n\nDeepThink\nSearch\nAI-generated, for reference only"
+      "tail": "(azul) muito mais do que os longos (vermelho), fazendo com que essa luz azul se espalhe por toda a atmosfera.\n\nDeepThink\nSearch\nAI-generated, for reference only"
     }
   },
   {
