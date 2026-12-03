@@ -91,7 +91,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual as plantas usam a luz do Sol, a água e o gás carbônico para produzir seu próprio alimento e liberar oxigênio.",
+      "text": "A fotossíntese é o processo pelo qual as plantas usam a luz do Sol, água e gás carbônico para produzir seu próprio alimento e liberar oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -104,14 +104,14 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "ores.\n\nConverter em PDF\nEsta conversa está sendo útil até agora?\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
+      "tail": "mais a luz azul do Sol do que as outras cores.\n\nConverter em PDF\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
     }
   },
   {
     "id": "gemini",
     "first": {
       "ok": true,
-      "text": "O céu parece azul porque os gases e partículas da atmosfera espalham mais fortemente a luz azul do Sol — que tem comprimentos de onda mais curtos — em todas as direções do que as cores de onda mais longa, como o vermelho e o amarelo.",
+      "text": "O céu é azul porque os gases da atmosfera terrestre espalham a luz azul do sol com muito mais intensidade do que as outras cores, devido ao seu comprimento de onda mais curto.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -121,7 +121,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz solar, a água e o gás carbônico para produzir glicose como fonte de energia e liberar oxigênio no ambiente.",
+      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz solar para transformar água e gás carbônico em glicose e oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -134,7 +134,7 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "nda mais longa, como o vermelho e o amarelo.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
+      "tail": "evido ao seu comprimento de onda mais curto.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
     }
   },
   {
@@ -177,7 +177,7 @@
     "id": "perplexity",
     "first": {
       "ok": true,
-      "text": "Pro\nPrévia gratuita da busca avançada ativada.\nSaiba mais\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo",
+      "text": "O céu é azul porque a luz solar, ao atravessar a atmosfera, é mais",
       "error": "",
       "meta": {
         "submit": "button",
@@ -187,7 +187,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz do Sol, água e gás carbônico para produzir glicose e liberar oxigênio.\neducacao.globo\n+1",
+      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam luz solar, água e dióxido de carbono para produzir glicose e liberar oxigênio.\nsme.goiania.go.gov\n+1",
       "error": "",
       "meta": {
         "submit": "button",
@@ -200,7 +200,7 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": " a cor real do sol\nPor que o mar é azul\nFontes\n10\nPro\nPrévia gratuita da busca avançada ativada.\nSaiba mais\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo"
+      "tail": "ayleigh\nPor que o céu não parece violeta\nQual é a cor real do Sol\nO céu de outros planetas é azul\nFontes\n10\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo"
     }
   },
   {

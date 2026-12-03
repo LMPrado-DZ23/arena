@@ -69,6 +69,7 @@ function chatSteps(input, submit, options = {}) {
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
+// Verificadas com o content script real: duas perguntas seguidas capturadas.
 const VERIFIED_IDS = new Set([
   'poe',
   'chatgpt',
