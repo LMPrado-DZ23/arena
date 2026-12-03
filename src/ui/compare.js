@@ -726,6 +726,23 @@ async function init() {
     await navigator.clipboard.writeText($('analysisOutput').textContent || '');
     setStatus('Análise copiada.', 'ok');
   });
+  $('openTimelineBtn').addEventListener('click', async () => {
+    const runs = await listRuns();
+    const host = $('timelineList');
+    host.replaceChildren(
+      ...runs.slice(0, 40).map((run) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        const answered = (run.panels || []).filter((panel) => panel.status === 'done').length;
+        const when = new Date(run.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        row.textContent = `${when} · ${String(run.prompt || '').slice(0, 70)} · ${answered}/${(run.panels || []).length} respostas`;
+        return row;
+      })
+    );
+    $('timelineDialog').showModal();
+  });
+  $('closeTimeline').addEventListener('click', () => $('timelineDialog').close());
+
   $('openOptions').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('openHistory').addEventListener('click', openHistory);
   $('closeHistory').addEventListener('click', () => $('historyDialog').close());
