@@ -43,7 +43,7 @@ async function ask(page, providerId, prompt, knownIds) {
   await page.fill('#prompt', prompt);
   if (USE_TABS) {
     await page.evaluate(() => { document.getElementById('modelsPanel').hidden = false; });
-    await page.click('#runTabs');
+    await page.evaluate(() => { const b = document.getElementById('runTabs'); b.disabled = false; b.click(); });
   } else {
     await page.click('#run');
   }
@@ -55,7 +55,7 @@ async function ask(page, providerId, prompt, knownIds) {
     if (!fresh) continue;
     const panel = (fresh.panels || []).find((item) => item.providerId === providerId);
     if (!panel) continue;
-    if (panel.status === 'done' || panel.status === 'error') {
+    if ((panel.status === 'done' && (panel.text || '').length >= 2) || panel.status === 'error') {
       return { runId: fresh.id, status: panel.status, text: panel.text || '', error: panel.error || '' };
     }
   }

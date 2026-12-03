@@ -66,3 +66,12 @@ ChatGPT, Gemini, DeepSeek, Poe, Perplexity, Metaso — 6 de 40.
 **Como destravar:** rodar a extensão real no perfil de teste (o `chrome.runtime` é nativo e a instrumentação passa a valer). O Chrome bloqueia `--load-extension` por linha de comando desde a versão 137, então a instalação precisa ser feita pelo diálogo "Carregar sem compactação" em `chrome://extensions`, no perfil que já tem as sessões.
 
 **O que este documento não diz:** que o produto está 10/10. Ele não está — a cobertura de calibração é 6 de 40 e a aprovação ponta a ponta não foi feita.
+### Atualização 2026-12-03 — modo aba provado
+
+O modo aba passou a abrir a aba e capturar: Gemini logado devolveu **196 caracteres** em uma rodada
+(`docs/evidence/tab-capture-gemini.json`). Correções que destravaram: `openProviderTabs` usava variável
+indefinida, guarda de frame rejeitava `frameId` ausente, `CS_HELLO` virou retry de 30 s e o botão
+"Abrir em abas" precisava estar habilitado.
+
+O que falta: o teste canônico (`real-capture --tabs`) precisa esperar e ler uma única vez (hoje conclui
+cedo e reporta 0). Cobertura segue 7 de 40; aprovação ponta a ponta não realizada.
