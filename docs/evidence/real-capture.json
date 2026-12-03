@@ -1,0 +1,17 @@
+[
+  {
+    "providerId": "arena",
+    "first": {
+      "runId": "job_1796257194704_qk2wy3",
+      "status": "error",
+      "text": "",
+      "error": "sem resposta utilizavel na captura"
+    },
+    "second": null,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "%c%d font-size:0;color:transparent NaN",
+      "%c%d font-size:0;color:transparent NaN"
+    ]
+  }
+]

@@ -239,7 +239,7 @@ export const PROVIDERS = [
     origin: 'https://metaso.cn',
     region: 'CN',
     type: 'information',
-    steps: chatSteps(['textarea', 'div[contenteditable="true"]'], ['button[type="submit"]']),
+    steps: chatSteps(['.tiptap.ProseMirror', 'div[contenteditable="true"]', 'textarea'], ['button[aria-label*="Send message" i]', 'button[aria-label*="Send" i]', 'button[type="submit"]']),
     capture: CAP_GENERIC
   }),
   site({

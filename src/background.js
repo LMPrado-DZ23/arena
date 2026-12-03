@@ -179,7 +179,7 @@ async function broadcastJob(job, onlyIds = null) {
       jobId: job.id,
       prompt: job.prompt,
       configs,
-      limits: { captureMs: 150000, stableRounds: 2, pollMs: 900 }
+      limits: { captureMs: 90000, stableRounds: 4, pollMs: 1100 }
     });
   } catch {
     /* nenhum content script pronto ainda; o HELLO cobre o caso */

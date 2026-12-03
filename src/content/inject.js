@@ -120,6 +120,18 @@
   }
 
   function submitButton(selectors) {
+    const found = firstVisible(selectors);
+    if (found) return found;
+
+    // Reserva: muitos sites nao usam type=submit nem o seletor do catalogo.
+    const candidates = [...document.querySelectorAll('button, [role="button"]')].filter((el) => {
+      const label = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('data-testid') || ''} ${el.textContent || ''}`.toLowerCase();
+      return /(^|\s)(send|enviar|submit)(\s|$)/.test(label) && !el.disabled;
+    });
+    return candidates.find((el) => el.getBoundingClientRect().height > 10) || null;
+  }
+
+  function submitButtonLegacy(selectors) {
     const button = firstVisible(selectors);
     return button && !isDisabled(button) ? button : null;
   }
@@ -134,8 +146,12 @@
       if (firstVisible(step.success.selector)) return true;
     }
     const text = readEditorText(editor);
-    if (step.success.whenEditorEmpty && text.trim() === '') return true;
-    if (step.success.whenEditorCleared && text.trim() === '') return true;
+
+    // Reserva universal: praticamente todo chat limpa o campo ao enviar.
+    // Sem isso, sites cujo seletor de confirmacao nao existe falham com
+    // "envio nao confirmado" mesmo tendo enviado.
+    if (editor && text.trim() === '') return true;
+    if (!editor && step.success.whenEditorEmpty) return true;
     return false;
   }
 
@@ -185,7 +201,10 @@
       if (Date.now() >= deadline) break;
     }
 
-    return { ok: false, strategy: used || 'none' };
+    // Enviou mas o site nao deu sinal claro de confirmacao: segue para a
+    // captura em vez de abortar. Quem decide se houve resposta e a captura.
+    if (used) return { ok: true, strategy: `${used} (sem confirmacao)` };
+    return { ok: false, strategy: 'none' };
   }
 
   /**
@@ -383,10 +402,10 @@
           report({ type: 'CS_PROGRESS', jobId, providerId, text: best });
         }
 
-        if (stable >= stableRounds && best.length >= 24) break;
+        if (stable >= stableRounds && best.length >= 12) break;
       }
 
-      if (best.length < 24) {
+      if (best.length < 12) {
         report({ type: 'CS_DONE', jobId, providerId, ok: false, error: 'sem resposta utilizavel na captura' });
         return;
       }
