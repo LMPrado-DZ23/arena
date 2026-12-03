@@ -35,6 +35,7 @@ const state = {
   autoRan: false,
   ready: new Set(),
   tabMode: new Set(),
+  attachFile: null,
   remote: null
 };
 
@@ -52,6 +53,37 @@ function tabFallback(provider) {
   fallback.append(text, open);
   return fallback;
 }
+
+function renderLiveSummary() {
+  const host = $('liveSummary');
+  if (!host) return;
+  const entries = [...state.panels.entries()];
+  if (!entries.length) {
+    host.hidden = true;
+    return;
+  }
+  const done = entries.filter(([, panel]) => panel.status === 'done').length;
+  const failed = entries.filter(([, panel]) => panel.status === 'error').length;
+  host.hidden = false;
+  host.replaceChildren(
+    ...entries.map(([id, panel]) => {
+      const provider = PROVIDERS.find((item) => item.id === id);
+      const dot = document.createElement('span');
+      dot.className = 'dot ' + (panel.status === 'done' ? 'done' : panel.status === 'error' ? 'bad' : panel.status === 'pending' || panel.status === 'capturing' ? 'run' : '');
+      const label = document.createElement('span');
+      label.className = 'p';
+      label.append(dot, document.createTextNode(provider?.name || id));
+      return label;
+    }),
+    (() => {
+      const totals = document.createElement('span');
+      totals.className = 'p';
+      totals.textContent = `${done} de ${entries.length} responderam${failed ? ` · ${failed} falharam` : ''}`;
+      return totals;
+    })()
+  );
+}
+
 function setStatus(text, tone = '') {
   const node = $('status');
   node.textContent = text;
@@ -291,12 +323,14 @@ async function runComparison(mode = 'iframe') {
   setStatus(`Enviando para ${plural(providers.length, 'plataforma', 'plataformas')}…`);
 
   for (const provider of providers) renderPanel(provider.id, { status: 'pending', text: '', error: '' });
+  renderLiveSummary();
 
   const response = await chrome.runtime.sendMessage({
     type: 'RUN_ALL',
     prompt,
     providerIds: providers.map((provider) => provider.id),
     tabProviderIds: [...state.tabMode],
+    file: state.attachFile,
     mode
   }).catch((error) => ({ ok: false, error: String(error?.message || error) }));
 
@@ -633,7 +667,9 @@ async function init() {
     runComparison('iframe');
   });
   $('layoutToggle').addEventListener('click', async () => {
-    const next = ((state.settings.layoutCols || 3) % 4) + 1;
+    const cycle = [1, 2, 3, 4, 6, 9];
+    const index = cycle.indexOf(state.settings.layoutCols || 3);
+    const next = cycle[(index + 1) % cycle.length];
     state.settings = await saveSettings({ layoutCols: next });
     buildPanels();
     setStatus(next === 1 ? 'Layout: 1 coluna.' : `Layout: ${next} colunas.`);
@@ -646,6 +682,25 @@ async function init() {
     for (const frame of document.querySelectorAll('#panels iframe')) frame.src = frame.src;
     setStatus('Plataformas recarregadas.');
   });
+  $('attach').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setStatus('Arquivo acima de 5 MB não é suportado.', 'error');
+      return;
+    }
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    state.attachFile = { name: file.name, type: file.type || 'application/octet-stream', size: file.size, dataBase64: btoa(binary) };
+    const label = $('fileName');
+    label.hidden = false;
+    label.textContent = file.name;
+    setStatus(`Anexo pronto: ${file.name}`);
+  });
+
   $('modelsToggle').addEventListener('click', () => {
     const panel = $('modelsPanel');
     panel.hidden = !panel.hidden;

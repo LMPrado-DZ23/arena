@@ -37,9 +37,17 @@ async function listRuns(page) {
   });
 }
 
+const USE_TABS = process.argv.includes('--tabs');
+
 async function ask(page, providerId, prompt, knownIds) {
   await page.fill('#prompt', prompt);
-  await page.click('#run');
+  if (USE_TABS) {
+    await page.click('#modelsToggle');
+    await page.waitForTimeout(250);
+    await page.click('#runTabs');
+  } else {
+    await page.click('#run');
+  }
   const deadline = Date.now() + 130000;
   while (Date.now() < deadline) {
     await page.waitForTimeout(2000);

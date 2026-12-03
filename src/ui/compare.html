@@ -10,6 +10,8 @@
     <main>
       <button id="layoutToggle" class="edge-btn edge-left" type="button" title="Layout (1 a 4 colunas)" aria-label="Layout">▦</button>
       <button id="expandToggle" class="edge-btn edge-right" type="button" title="Expandir/recolher modelos" aria-label="Expandir">⇥</button>
+      <section id="liveSummary" class="live-summary" aria-live="polite" hidden></section>
+
       <section id="panels" class="panels" aria-label="Painéis das plataformas"></section>
 
       <div id="modelsPanel" class="models-panel" hidden>
@@ -28,6 +30,9 @@
       <form id="composer" class="float-bar" autocomplete="off">
         <span class="bar-handle" aria-hidden="true">⠿</span>
         <button id="modelsToggle" type="button" class="bar-icon" title="Modelos" aria-label="Escolher modelos">▦</button>
+        <button id="attach" type="button" class="bar-icon" title="Anexar arquivo" aria-label="Anexar arquivo">📎</button>
+        <input id="fileInput" type="file" hidden />
+        <span id="fileName" class="bar-file" hidden></span>
         <label class="sr-only" for="prompt">Pergunta</label>
         <input id="prompt" type="text" placeholder="Digite sua pergunta…" />
         <button id="refreshPanels" type="button" class="bar-icon" title="Recarregar plataformas" aria-label="Recarregar">⟳</button>

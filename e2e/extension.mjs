@@ -136,6 +136,11 @@ async function main() {
       .evaluateAll((nodes) => nodes.map((node) => node.dataset.provider));
     const catalog = new Map(PROVIDERS.map((provider) => [provider.id, provider]));
     const expectedFrames = panelIds.filter((id) => catalog.get(id)?.embed !== false).length;
+    await page.waitForSelector('#attach', { timeout: 5000 });
+    const fileInputHidden = await page.locator('#fileInput').isHidden();
+    assert.ok(fileInputHidden, 'input de arquivo deveria ficar oculto');
+    pass('anexo disponivel no comparador');
+
     const frames = await page.locator('#panels iframe').count();
     assert.equal(frames, expectedFrames, `paineis embutiveis deveriam ter iframe (${expectedFrames}), veio ${frames}`);
     pass('iframes criados', `${frames} de ${panels} (os demais abrem em aba)`);
@@ -169,6 +174,10 @@ async function main() {
 
     const states = await page.locator('#panels .dot').evaluateAll((nodes) => nodes.map((node) => node.dataset.state));
     assert.ok(states.some((state) => state !== 'idle'), `nenhum painel saiu de ociosa: ${states.join(',')}`);
+    const summaryText = await page.locator('#liveSummary').textContent();
+    assert.ok(/responderam/.test(summaryText || ''), `resumo ao vivo inesperado: ${summaryText}`);
+    pass('resumo ao vivo atualizado');
+
     pass('painel saiu de ociosa', states.join(','));
 
     await page.click('#analysisToggle');

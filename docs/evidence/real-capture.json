@@ -2,10 +2,10 @@
   {
     "providerId": "arena",
     "first": {
-      "runId": "job_1796257194704_qk2wy3",
-      "status": "error",
+      "runId": "",
+      "status": "timeout",
       "text": "",
-      "error": "sem resposta utilizavel na captura"
+      "error": "sem conclusÃ£o em 130s"
     },
     "second": null,
     "errors": [

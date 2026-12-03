@@ -178,6 +178,7 @@ async function broadcastJob(job, onlyIds = null) {
       type: 'CS_RUN',
       jobId: job.id,
       prompt: job.prompt,
+      file: jobFiles.get(job.id) || null,
       configs,
       limits: { captureMs: 90000, stableRounds: 4, pollMs: 1100 }
     });
@@ -186,7 +187,9 @@ async function broadcastJob(job, onlyIds = null) {
   }
 }
 
-async function createJob(prompt, providerIds) {
+const jobFiles = new Map();
+
+async function createJob(prompt, providerIds, file = null) {
   const ids = (Array.isArray(providerIds) ? providerIds : []).filter((id) => getProvider(id));
   if (!ids.length) throw new Error('nenhuma plataforma selecionada');
   const text = String(prompt || '').trim();
@@ -198,6 +201,7 @@ async function createJob(prompt, providerIds) {
     panels[providerId] = { state: 'pending', started: false, text: '', error: '' };
   }
   state.jobs[id] = { id, prompt: text, createdAt: Date.now(), panels, status: 'running' };
+  if (file && file.dataBase64) jobFiles.set(id, file);
   pruneJobs();
   await persist();
   return state.jobs[id];
@@ -296,7 +300,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
       }
       case 'RUN_ALL': {
-        const job = await createJob(message.prompt, message.providerIds);
+        const job = await createJob(message.prompt, message.providerIds, message.file);
         sendResponse({ ok: true, jobId: job.id, panels: job.panels });
         const ids = Object.keys(job.panels);
         const requestedTabs = Array.isArray(message.tabProviderIds) ? message.tabProviderIds : [];
@@ -350,6 +354,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             jobId: job.id,
             providerId: provider.id,
             prompt: job.prompt,
+            file: jobFiles.get(job.id) || null,
             config: providerConfig(provider),
             limits: { captureMs: 150000, stableRounds: 2, pollMs: 900 }
           }

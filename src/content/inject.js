@@ -338,6 +338,25 @@
     }
   }
 
+
+  async function attachPayload(file) {
+    const input = document.querySelector('input[type="file"]');
+    if (!input || !file?.dataBase64) return false;
+    try {
+      const binary = atob(file.dataBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      const blob = new Blob([bytes], { type: file.type || 'application/octet-stream' });
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([blob], file.name || 'anexo', { type: blob.type }));
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function runJob(job) {
     const { jobId, providerId, prompt, config, limits } = job;
     if (!jobId || !config || alreadyDone(jobId) || runningJobId) return;
@@ -367,7 +386,13 @@
         return text;
       };
 
+      let attached = false;
+
       for (const step of config.steps || []) {
+        if (step.action === 'submit' && job.file && !attached) {
+          attached = await attachPayload(job.file);
+          if (!attached) state.warnings.push('site sem campo de arquivo');
+        }
         await runStep(step, state);
       }
 
