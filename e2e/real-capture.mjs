@@ -91,8 +91,9 @@ try {
 
 const out = join(root, 'docs', 'evidence', 'real-capture.json');
 await import('node:fs/promises').then(({ writeFile }) => writeFile(out, `${JSON.stringify(results, null, 2)}\n`, 'utf8'));
-const ok = results.filter((row) => row.first.status === 'done' && row.second?.status === 'done').length;
+const ok = results.filter((row) => row.first.status === 'done' && (row.first.text || '').length >= 2 && row.second?.status === 'done' && (row.second.text || '').length >= 2).length;
 console.log(`RESULTADO ${ok}/${results.length} com duas respostas capturadas`);
+
 
 
 
