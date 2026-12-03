@@ -364,6 +364,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         const provider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (!provider) {
+          diag('CS_NOPROVIDER', { href: String(message.href || '').slice(0, 60) });
           sendResponse({ job: null });
           return;
         }
@@ -371,6 +372,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           .filter((candidate) => candidate.status === 'running' && candidate.panels[provider.id] && !candidate.panels[provider.id].started)
           .sort((a, b) => b.createdAt - a.createdAt)[0];
         if (!job) {
+          diag('CS_NOJOB', {
+            href: String(message.href || '').slice(0, 60),
+            id: provider.id,
+            running: Object.values(state.jobs).filter((item) => item.status === 'running').length
+          });
           sendResponse({ job: null });
           return;
         }
