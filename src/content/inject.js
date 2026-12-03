@@ -92,6 +92,7 @@
     selection.addRange(range);
     let inserted = false;
     try {
+      document.execCommand('delete', false);
       inserted = document.execCommand('insertText', false, value);
     } catch {
       inserted = false;
