@@ -426,6 +426,7 @@
           attached = await attachPayload(job.file);
           if (!attached) state.warnings.push('site sem campo de arquivo');
         }
+        report({ type: 'CS_PROGRESS', jobId, providerId, text: '', meta: { step: step.action } });
         await runStep(step, state);
       }
 

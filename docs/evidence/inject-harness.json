@@ -172,12 +172,12 @@
     "first": {
       "ok": false,
       "text": "",
-      "error": "timeout no CS_DONE"
+      "error": "timeout no CS_DONE (ultima etapa: ?)"
     },
     "second": {
       "ok": false,
       "text": "",
-      "error": "timeout no CS_DONE"
+      "error": "timeout no CS_DONE (ultima etapa: ?)"
     },
     "error": "",
     "diag": {

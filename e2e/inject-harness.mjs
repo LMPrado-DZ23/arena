@@ -77,14 +77,18 @@ for (const id of ids) {
       );
 
       const deadline = Date.now() + 150000;
+      let lastStep = '';
       while (Date.now() < deadline) {
         await page.waitForTimeout(1500);
-        const done = await page.evaluate(() =>
-          (window.__reports || []).find((item) => item.type === 'CS_DONE')
-        );
+        const snapshot = await page.evaluate(() => ({
+          done: (window.__reports || []).find((item) => item.type === 'CS_DONE') || null,
+          step: [...(window.__reports || [])].reverse().find((item) => item.meta?.step)?.meta?.step || ''
+        }));
+        lastStep = snapshot.step;
+        const done = snapshot.done;
         if (done) return { ok: done.ok, text: done.text || '', error: done.error || '', meta: done.meta || null };
       }
-      return { ok: false, text: '', error: 'timeout no CS_DONE' };
+      return { ok: false, text: '', error: `timeout no CS_DONE (ultima etapa: ${lastStep || '?'})` };
     }
 
     record.first = await run(`job_${Date.now()}_a`, 'Explique em uma frase por que o céu é azul.');
