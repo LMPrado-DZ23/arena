@@ -17,7 +17,8 @@ export const LOCALES = {
     geo: 'GEO',
     attach: 'Anexar arquivo',
     emptyFavorites: 'Nenhum favorito ainda',
-    language: 'Idioma'
+    language: 'Idioma',
+    providersTitle: 'Plataformas', apiKeyTitle: 'Chave do modelo', accountTitle: 'Conta', settingsTitle: 'Configurações'
   },
   en: {
     appName: 'Arena',
@@ -32,7 +33,8 @@ export const LOCALES = {
     geo: 'GEO',
     attach: 'Attach file',
     emptyFavorites: 'No favorites yet',
-    language: 'Language'
+    language: 'Language',
+    providersTitle: 'Platforms', apiKeyTitle: 'Model key', accountTitle: 'Account', settingsTitle: 'Settings'
   },
   es: {
     appName: 'Arena',
@@ -47,7 +49,8 @@ export const LOCALES = {
     geo: 'GEO',
     attach: 'Adjuntar archivo',
     emptyFavorites: 'Aún no hay favoritos',
-    language: 'Idioma'
+    language: 'Idioma',
+    providersTitle: 'Plataformas', apiKeyTitle: 'Clave del modelo', accountTitle: 'Cuenta', settingsTitle: 'Ajustes'
   }
 };
 
