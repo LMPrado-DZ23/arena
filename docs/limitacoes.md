@@ -47,3 +47,22 @@ Este arquivo existe para o relatório não mentir por omissão.
 O que está verde é o que foi executado: 45 testes de unidade, build determinístico e
 E2E 16/16 em Chromium real. Qualquer coisa além disso está marcada como `NOT_TESTED`
 na matriz, não como "pronto".
+
+## Estado da calibração em 2026-12-03
+
+**Verificadas com duas respostas capturadas (medido, não declarado):**
+ChatGPT, Gemini, DeepSeek, Poe, Perplexity, Metaso — 6 de 40.
+
+**Bloqueios e motivo:**
+
+| Plataforma | Motivo |
+|---|---|
+| Grok | página exige login (print em `docs/evidence/calib-grok.png`) |
+| Qwen | confirmação de idade bloqueia antes do envio |
+| Arena | envia e recebe 403 dentro do iframe; em aba cheia não monta conversa |
+| Kimi, LMArena | injeção do content script roda, mas o job disparado pelo harness não reporta; o instrumento de teste (injeção externa) não serve para essas páginas |
+| Demais 30 | nunca testadas |
+
+**Como destravar:** rodar a extensão real no perfil de teste (o `chrome.runtime` é nativo e a instrumentação passa a valer). O Chrome bloqueia `--load-extension` por linha de comando desde a versão 137, então a instalação precisa ser feita pelo diálogo "Carregar sem compactação" em `chrome://extensions`, no perfil que já tem as sessões.
+
+**O que este documento não diz:** que o produto está 10/10. Ele não está — a cobertura de calibração é 6 de 40 e a aprovação ponta a ponta não foi feita.
