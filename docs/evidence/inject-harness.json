@@ -238,5 +238,49 @@
       "articles": 0,
       "tail": "r?\nAutomático\nAo utilizar Qwen, aceita os nossos Termos de uso e Acordo de privacidade.\nConfirme sua idade para continuar\nEm que ano você nasceu?\n2000\nContinuar"
     }
+  },
+  {
+    "id": "metaso",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=0, cands=0)",
+      "meta": null
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=0, cands=0)",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "",
+      "turns": 0,
+      "articles": 0,
+      "tail": "色光的方式向四面八方散射（即瑞利散射），我们眼睛里看到的大多是这被散射开的蓝光，所以天空是蓝色的\n。\n\n展开讲讲\n生成幻灯片\n展示海报\n来源\n脑图\n大纲\n天空为什么是蓝的\n天空为什么是蓝色的？七个角度分析，看完恍然大悟\nWarum ist der Himmel blau?\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
+    }
+  },
+  {
+    "id": "minimax",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "waitFor: elemento nao encontrado",
+      "meta": null
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "waitFor: elemento nao encontrado",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "",
+      "turns": 0,
+      "articles": 0,
+      "tail": "or a smoother, more consistent experience.\nTry it now\nNew MiniMax Desktop\nRemembers your habits, builds Agent teams, automates the repetitive work.\nDownload Now"
+    }
   }
 ]
