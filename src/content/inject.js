@@ -442,13 +442,11 @@
         const candidates = readCandidates(config.capture || {}).map((value) => String(value || '').trim());
         let fresh = '';
 
-        // 1) a mensagem mais recente que nao existia antes (fim do DOM)
-        for (let index = candidates.length - 1; index >= 0; index -= 1) {
-          const candidate = candidates[index];
+        // 1) o maior texto novo (a resposta inteira, nao um rotulo curto)
+        for (const candidate of candidates) {
           if (candidate.length < 2) continue;
           if (baselineSet.has(candidate)) continue;
-          fresh = candidate;
-          break;
+          if (candidate.length > fresh.length) fresh = candidate;
         }
 
         // 2) mesmo container cresceu: isola o trecho novo

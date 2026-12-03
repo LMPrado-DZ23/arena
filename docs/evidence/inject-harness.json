@@ -51,22 +51,22 @@
     "id": "poe",
     "first": {
       "ok": true,
-      "text": "23:37",
+      "text": "O céu é azul porque as moléculas do ar espalham mais a luz azul do Sol do que as outras cores.",
       "error": "",
       "meta": {
         "submit": "button (sem confirmacao)",
         "editor": "Explique em uma frase por que o céu é az",
-        "cands": 33
+        "cands": 57
       }
     },
     "second": {
       "ok": true,
-      "text": "23:38",
+      "text": "Fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz solar para transformar água e gás carbônico em açúcares, liberando oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
         "editor": "",
-        "cands": 61
+        "cands": 105
       }
     },
     "error": "",
@@ -74,7 +74,7 @@
       "editor": "",
       "turns": 0,
       "articles": 0,
-      "tail": "\n\n23:37\nMensagem de Assistant\n\nAssistant\n\nO céu é azul porque as moléculas do ar espalham mais a luz azul do Sol do que as outras cores.\n\n23:37\n\nAssistant - Poe"
+      "tail": "\n\n23:40\nMensagem de Assistant\n\nAssistant\n\nO céu é azul porque as moléculas do ar espalham mais a luz azul do Sol do que as outras cores.\n\n23:40\n\nAssistant - Poe"
     }
   },
   {
@@ -91,7 +91,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual as plantas usam a luz do Sol, água e gás carbônico para produzir seu próprio alimento e liberar oxigênio.",
+      "text": "A fotossíntese é o processo pelo qual as plantas usam a luz do Sol, a água e o gás carbônico para produzir seu próprio alimento e liberar oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
