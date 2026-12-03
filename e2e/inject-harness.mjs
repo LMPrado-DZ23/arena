@@ -45,21 +45,6 @@ for (const id of ids) {
     await page.addInitScript(() => {
       window.__reports = [];
       window.__arenaReport = (message) => window.__reports.push(message);
-      window.__listener = null;
-      window.chrome = {
-        runtime: {
-          id: 'harness',
-          sendMessage: (message) => {
-            window.__reports.push(message);
-            return Promise.resolve({ ok: true });
-          },
-          onMessage: {
-            addListener: (fn) => {
-              window.__listener = fn;
-            }
-          }
-        }
-      };
     });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(11000);
