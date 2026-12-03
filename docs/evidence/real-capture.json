@@ -1,6 +1,28 @@
 [
   {
-    "providerId": "arena",
+    "providerId": "gemini",
+    "first": {
+      "runId": "",
+      "status": "timeout",
+      "text": "",
+      "error": "sem conclusÃ£o em 130s"
+    },
+    "second": null,
+    "errors": []
+  },
+  {
+    "providerId": "deepseek",
+    "first": {
+      "runId": "",
+      "status": "timeout",
+      "text": "",
+      "error": "sem conclusÃ£o em 130s"
+    },
+    "second": null,
+    "errors": []
+  },
+  {
+    "providerId": "metaso",
     "first": {
       "runId": "",
       "status": "timeout",
@@ -9,9 +31,7 @@
     },
     "second": null,
     "errors": [
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "%c%d font-size:0;color:transparent NaN",
-      "%c%d font-size:0;color:transparent NaN"
+      "Blocked autofocusing on a <textarea> element in a cross-origin subframe."
     ]
   }
 ]

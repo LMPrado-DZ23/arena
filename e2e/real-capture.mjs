@@ -14,7 +14,7 @@ import { chromium } from 'playwright';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const dist = join(root, 'dist');
-const profile = join(root, '.tmp', 'real-capture-profile');
+const profile = process.env.ARENA_PROFILE || join(root, '.tmp', 'real-capture-profile');
 const idsArg = process.argv.find((arg) => arg.startsWith('--ids='));
 const ids = (idsArg ? idsArg.slice(6) : 'arena,metaso').split(',').map((id) => id.trim()).filter(Boolean);
 
@@ -94,4 +94,5 @@ const out = join(root, 'docs', 'evidence', 'real-capture.json');
 await import('node:fs/promises').then(({ writeFile }) => writeFile(out, `${JSON.stringify(results, null, 2)}\n`, 'utf8'));
 const ok = results.filter((row) => row.first.status === 'done' && row.second?.status === 'done').length;
 console.log(`RESULTADO ${ok}/${results.length} com duas respostas capturadas`);
+
 
