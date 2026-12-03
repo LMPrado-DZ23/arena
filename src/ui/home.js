@@ -2,6 +2,8 @@ import { PROVIDERS, displayName, getProvider, providersInHomeOrder } from '../co
 import { AGENTS } from '../core/agents.js';
 import { getSettings, saveSettings, getFavorites } from '../core/store.js';
 
+import { applyTranslations } from '../core/i18n.js';
+
 const $ = (id) => document.getElementById(id);
 const AGENTS_KEY = 'selectedAgents';
 
