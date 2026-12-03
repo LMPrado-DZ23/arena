@@ -119,6 +119,14 @@ for (const id of ids) {
 }
 
 await browser.close();
-await writeFile(join(root, 'docs', 'evidence', 'inject-harness.json'), `${JSON.stringify(results, null, 2)}\n`, 'utf8');
+let previous = [];
+try {
+  previous = JSON.parse(await readFile(join(root, 'docs', 'evidence', 'inject-harness.json'), 'utf8'));
+} catch {
+  previous = [];
+}
+const byId = new Map(previous.filter(Boolean).map((row) => [row.id, row]));
+for (const row of results) byId.set(row.id, row);
+await writeFile(join(root, 'docs', 'evidence', 'inject-harness.json'), `${JSON.stringify([...byId.values()], null, 2)}\n`, 'utf8');
 const green = results.filter((row) => row.first?.ok && row.second?.ok).length;
 console.log(`RESULTADO ${green}/${results.length} com duas respostas capturadas`);

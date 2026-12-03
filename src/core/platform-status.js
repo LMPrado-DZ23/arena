@@ -18,7 +18,7 @@ export function platformRows() {
             ? 'carrega vazio'
             : 'não testado';
 
-    const connection = audit.run === 'respondeu' ? 'responde e captura' : audit.iframe === 'ok' ? 'carrega, sem prova de resposta' : 'não testado';
+    const connection = String(audit.run || '').startsWith('respondeu') ? 'responde e captura' : audit.iframe === 'ok' ? 'carrega, sem prova de resposta' : 'não testado';
     const auth = audit.siteStatus === 'login-required' ? 'exige login' : audit.siteStatus === 'challenge' ? 'captcha/desafio' : 'não verificado';
 
     return {

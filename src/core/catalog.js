@@ -64,22 +64,12 @@ function chatSteps(input, submit, options = {}) {
  * ids com status `composer-ok`. As demais continuam `verified: false` porque
  * exigem login, captcha ou estão fora do ar — não porque o seletor esteja errado.
  */
+// Verificadas com o content script real: duas perguntas seguidas capturadas.
 const VERIFIED_IDS = new Set([
+  'poe',
   'chatgpt',
   'gemini',
-  'grok',
-  'metaso',
-  'yiyan',
-  'yuanbao',
-  'arena',
-  'kimi',
-  'qianwen',
-  'qwen',
-  'xiaohongshu',
-  'perplexity',
-  'zai',
-  'mistral',
-  'minimax'
+  'deepseek'
 ]);
 
 /**

@@ -10,10 +10,10 @@ export const PLATFORM_AUDIT = {
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
-    "run": "no-input",
-    "runCheckedAt": "2026-12-02T23:35:24.667Z",
-    "chars": 0,
-    "failure": "sem input"
+    "run": "respondeu (2 rodadas)",
+    "runCheckedAt": "2026-12-03T01:20:59.185Z",
+    "chars": 147,
+    "failure": ""
   },
   "gemini": {
     "iframe": "ok",
@@ -22,10 +22,10 @@ export const PLATFORM_AUDIT = {
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
-    "run": "enviou sem captura",
-    "runCheckedAt": "2026-12-02T23:35:24.667Z",
-    "chars": 2,
-    "failure": "envio aceito, mas nenhum texto apareceu nos seletores de captura"
+    "run": "respondeu (2 rodadas)",
+    "runCheckedAt": "2026-12-03T01:20:59.185Z",
+    "chars": 191,
+    "failure": ""
   },
   "grok": {
     "iframe": "ok",
@@ -33,7 +33,11 @@ export const PLATFORM_AUDIT = {
     "composer": true,
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
-    "note": ""
+    "note": "",
+    "run": "falhou",
+    "runCheckedAt": "2026-12-03T01:20:59.184Z",
+    "chars": 0,
+    "failure": "sem resposta utilizavel (best=0, baseline=0, cands=0)"
   },
   "claude": {
     "iframe": "ok",
@@ -49,7 +53,11 @@ export const PLATFORM_AUDIT = {
     "composer": false,
     "siteStatus": "challenge",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
-    "note": ""
+    "note": "",
+    "run": "respondeu (2 rodadas)",
+    "runCheckedAt": "2026-12-03T01:20:59.185Z",
+    "chars": 280,
+    "failure": ""
   },
   "dots": {
     "iframe": "ok",
@@ -177,7 +185,11 @@ export const PLATFORM_AUDIT = {
     "composer": false,
     "siteStatus": "login-required",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
-    "note": ""
+    "note": "",
+    "run": "respondeu (2 rodadas)",
+    "runCheckedAt": "2026-12-03T01:20:59.185Z",
+    "chars": 159,
+    "failure": ""
   },
   "zai": {
     "iframe": "vazio",
@@ -185,7 +197,11 @@ export const PLATFORM_AUDIT = {
     "composer": true,
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
-    "note": ""
+    "note": "",
+    "run": "respondeu (1 de 2)",
+    "runCheckedAt": "2026-12-03T01:20:59.185Z",
+    "chars": 28,
+    "failure": "segunda rodada falhou"
   },
   "mistral": {
     "iframe": "ok",
