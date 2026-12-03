@@ -192,6 +192,7 @@ const jobFiles = new Map();
 
 /** Anel de diagnóstico: últimos 20 eventos relevantes do fluxo de job. */
 async function diag(type, data = {}) {
+  if (type === 'CS_READY' || type === 'CS_HELLO') return; // ruido: nao ocupa o anel
   try {
     const { diagLog } = await chrome.storage.local.get('diagLog');
     const list = Array.isArray(diagLog) ? diagLog : [];
@@ -358,7 +359,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
 
       case 'CS_HELLO': {
-        if (sender?.frameId !== 0) {
+        if (typeof sender?.frameId === 'number' && sender.frameId !== 0) {
           sendResponse({ job: null });
           return;
         }

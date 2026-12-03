@@ -7,7 +7,7 @@ const p=await ctx.newPage();
 await p.goto(`chrome-extension://${id}/ui/compare.html?providers=gemini`,{waitUntil:'domcontentloaded'});
 await p.waitForTimeout(8000);
 await p.evaluate(()=>{const m=document.getElementById('modelsPanel');m.removeAttribute('hidden');m.style.display='block';document.getElementById('prompt').value='Responda apenas: diag tab';});
-await p.evaluate(()=>document.getElementById('runTabs').click());
+await p.evaluate(async()=>{await chrome.storage.local.remove('diagLog');document.getElementById('runTabs').click();});
 await p.waitForTimeout(120000);
 const out=await p.evaluate(async()=>{
   const {diagLog}=await chrome.storage.local.get('diagLog');
