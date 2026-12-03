@@ -319,8 +319,19 @@
       return;
     }
 
-    const element = step.action === 'waitFor'
-      ? await waitForSelector(step.selectors, step.timeoutMs)
+    let element;
+    if (step.action === 'waitFor') {
+      try {
+        element = await waitForSelector(step.selectors, step.timeoutMs);
+      } catch {
+        // aba recem-aberta: o DOM pode montar depois do primeiro job chegar
+        await sleep(2500);
+        element = await waitForSelector(step.selectors, step.timeoutMs);
+      }
+    } else {
+      element = firstVisible(step.selectors);
+    }
+    const unused = step.action === 'waitFor' ? null : null;
       : firstVisible(step.selectors);
 
     if (!element) throw new Error(`${step.action}: elemento nao encontrado`);

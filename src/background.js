@@ -189,6 +189,19 @@ async function broadcastJob(job, onlyIds = null) {
 
 const jobFiles = new Map();
 
+
+/** Anel de diagnóstico: últimos 20 eventos relevantes do fluxo de job. */
+async function diag(type, data = {}) {
+  try {
+    const { diagLog } = await chrome.storage.local.get('diagLog');
+    const list = Array.isArray(diagLog) ? diagLog : [];
+    list.push({ at: Date.now(), type, ...data });
+    await chrome.storage.local.set({ diagLog: list.slice(-20) });
+  } catch {
+    /* diagnóstico nunca derruba o fluxo */
+  }
+}
+
 async function createJob(prompt, providerIds, file = null) {
   const ids = (Array.isArray(providerIds) ? providerIds : []).filter((id) => getProvider(id));
   if (!ids.length) throw new Error('nenhuma plataforma selecionada');
@@ -301,6 +314,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       case 'RUN_ALL': {
         const job = await createJob(message.prompt, message.providerIds, message.file);
+        diag('RUN_ALL', { jobId: job.id, ids: message.providerIds, tabs: message.tabProviderIds || [] });
         sendResponse({ ok: true, jobId: job.id, panels: job.panels });
         const ids = Object.keys(job.panels);
         const requestedTabs = Array.isArray(message.tabProviderIds) ? message.tabProviderIds : [];
@@ -321,6 +335,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
       }
       case 'CS_READY': {
+        diag('CS_READY', { href: String(message.href || '').slice(0, 120), composer: Boolean(message.hasComposer), len: Number(message.contentLen) || 0 });
         const readyProvider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (readyProvider) {
           await notifyCompare({
@@ -335,6 +350,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
 
       case 'CS_HELLO': {
+        diag('CS_HELLO', { href: String(message.href || '').slice(0, 120) });
         const provider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (!provider) {
           sendResponse({ job: null });
