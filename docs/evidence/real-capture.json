@@ -2,36 +2,17 @@
   {
     "providerId": "gemini",
     "first": {
-      "runId": "",
-      "status": "timeout",
+      "runId": "job_1796270340780_n2xuxe",
+      "status": "done",
       "text": "",
-      "error": "sem conclusÃ£o em 130s"
+      "error": ""
     },
-    "second": null,
+    "second": {
+      "runId": "job_1796270380908_5u8b71",
+      "status": "done",
+      "text": "",
+      "error": ""
+    },
     "errors": []
-  },
-  {
-    "providerId": "deepseek",
-    "first": {
-      "runId": "",
-      "status": "timeout",
-      "text": "",
-      "error": "sem conclusÃ£o em 130s"
-    },
-    "second": null,
-    "errors": []
-  },
-  {
-    "providerId": "metaso",
-    "first": {
-      "runId": "",
-      "status": "timeout",
-      "text": "",
-      "error": "sem conclusÃ£o em 130s"
-    },
-    "second": null,
-    "errors": [
-      "Blocked autofocusing on a <textarea> element in a cross-origin subframe."
-    ]
   }
 ]
