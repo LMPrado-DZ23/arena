@@ -517,6 +517,14 @@
     }
   }
 
+  try {
+    window.__arenaRun = runJob;
+  } catch {
+    /* pagina pode congelar window */
+  }
+
+  if (!chrome?.runtime?.onMessage?.addListener) return;
+
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message?.type !== 'CS_RUN' || !message.configs) return false;
     const origin = window.location.origin;

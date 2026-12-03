@@ -70,9 +70,14 @@ for (const id of ids) {
       const configs = { [id]: configFor(provider) };
       await page.evaluate(
         ({ jobId, prompt, configs, id }) => {
+          const message = { type: 'CS_RUN', jobId, prompt, configs, limits: { captureMs: 60000, stableRounds: 3, pollMs: 1000 } };
+          if (typeof window.__arenaRun === 'function') {
+            window.__arenaRun(message);
+            return;
+          }
           const listener = window.__listener;
           if (!listener) throw new Error('listener ausente');
-          listener({ type: 'CS_RUN', jobId, prompt, configs, limits: { captureMs: 60000, stableRounds: 3, pollMs: 1000 } }, {}, () => {});
+          listener(message, {}, () => {});
         },
         { jobId, prompt, configs, id }
       );
