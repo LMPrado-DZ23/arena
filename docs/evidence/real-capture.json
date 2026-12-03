@@ -2,12 +2,17 @@
   {
     "providerId": "gemini",
     "first": {
-      "runId": "job_1796270452321_64664t",
-      "status": "error",
+      "runId": "job_1796270898962_fhi4cm",
+      "status": "done",
       "text": "",
-      "error": "waitFor: elemento nao encontrado"
+      "error": ""
     },
-    "second": null,
+    "second": {
+      "runId": "",
+      "status": "timeout",
+      "text": "",
+      "error": "sem conclusÃ£o em 130s"
+    },
     "errors": []
   }
 ]

@@ -390,6 +390,7 @@ function onJobUpdate(message) {
       entry.text = pickBestAnswer([message.text || entry.text]);
       entry.error = message.error || '';
       entry.shareUrl = message.shareUrl || '';
+      if (message.status === 'finished') saveRun(state.run).catch(() => {});
     }
   }
 
