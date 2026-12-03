@@ -68,6 +68,7 @@ function chatSteps(input, submit, options = {}) {
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
+// Verificadas com o content script real: duas perguntas seguidas capturadas.
 const VERIFIED_IDS = new Set([
   'poe',
   'chatgpt',
@@ -233,7 +234,10 @@ export const PROVIDERS = [
     origin: 'https://metaso.cn',
     region: 'CN',
     type: 'information',
-    steps: chatSteps(['.tiptap.ProseMirror', 'div[contenteditable="true"]', 'textarea'], ['button[aria-label*="Send message" i]', 'button[aria-label*="Send" i]', 'button[type="submit"]']),
+    steps: chatSteps(
+      ['textarea', 'div[contenteditable="true"]'],
+      ['button[type="submit"]', 'button[aria-label*="搜索"]', 'button[aria-label*="Search" i]', 'button[aria-label*="Send" i]']
+    ),
     capture: capture(['.search-page', '[class*="search-page"]', '[class*="searchRoot"]'], ['[class*="markdown"]', '[class*="rich-text"]', '[class*="answer"]', 'article p', 'p'])
   }),
   site({

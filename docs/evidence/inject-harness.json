@@ -241,29 +241,9 @@
   },
   {
     "id": "metaso",
-    "first": {
-      "ok": true,
-      "text": "O céu é azul porque a luz do Sol, embora contenha todas as cores, tem o componente azul de comprimento de onda mais curto, que é espalhado mais intensamente pelas moléculas e partículas da atmosfera terrestre (fenômeno conhecido como espalhamento de Rayleigh), fazendo com que essa luz azul chegue aos nossos olhos vinda de todas as direções \n.",
-      "error": "",
-      "meta": {
-        "submit": "enter (sem confirmacao)",
-        "editor": "Explique em uma frase por que o céu é az",
-        "cands": 3
-      }
-    },
-    "second": {
-      "ok": false,
-      "text": "",
-      "error": "sem resposta utilizavel (best=0, baseline=344, cands=3)",
-      "meta": null
-    },
-    "error": "",
-    "diag": {
-      "editor": "",
-      "turns": 0,
-      "articles": 0,
-      "tail": "ista John Tyndall descobriu a resposta com instrumentos simples\n为什么天空是蓝色（十秒钟解释） - minutephysics_哔哩哔哩_bilibili\n¿Por qué el cielo es azul?\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
-    }
+    "first": null,
+    "second": null,
+    "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://metaso.cn/\", waiting until \"domcontentloaded\"\u001b[22m\n"
   },
   {
     "id": "minimax",
