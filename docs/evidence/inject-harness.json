@@ -169,23 +169,9 @@
   },
   {
     "id": "kimi",
-    "first": {
-      "ok": false,
-      "text": "",
-      "error": "timeout no CS_DONE (ultima etapa: ?)"
-    },
-    "second": {
-      "ok": false,
-      "text": "",
-      "error": "timeout no CS_DONE (ultima etapa: ?)"
-    },
-    "error": "",
-    "diag": {
-      "editor": "quero criar um sistema de notas fiscais propria estou com es",
-      "turns": 0,
-      "articles": 0,
-      "tail": " Research\nDocs\nBuild\nSheets\nDesign\nAI-generated, for reference only\n© 2026 Moonshot AI\n京ICP备2023011302号-14\n京B2-20240852\n京公网安备11010802043150号\nExplore inspiration"
-    }
+    "first": null,
+    "second": null,
+    "error": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'addListener')\n    at installArena (eval at evaluate (:370:30), <anonymous>:514:28)\n    at eval (eval at evaluate (:370:30), <ano"
   },
   {
     "id": "perplexity",
