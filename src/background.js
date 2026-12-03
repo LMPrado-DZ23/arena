@@ -362,7 +362,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ job: null });
           return;
         }
-        diag('CS_HELLO', { href: String(message.href || '').slice(0, 120) });
         const provider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (!provider) {
           sendResponse({ job: null });
@@ -376,6 +375,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return;
         }
         job.panels[provider.id].started = true;
+        diag('CS_JOB', { id: provider.id, jobId: job.id });
         await persist();
         sendResponse({
           job: {

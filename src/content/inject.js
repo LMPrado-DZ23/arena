@@ -547,6 +547,7 @@
 
   // Plano B: a pagina carregou depois do job (aba propria, iframe tardio).
   let helloAttempts = 0;
+  if (window.top !== window) return;
   const askForJob = () => {
     helloAttempts += 1;
     chrome.runtime.sendMessage({ type: 'CS_HELLO', href: window.location.href }, (response) => {

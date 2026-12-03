@@ -1,0 +1,10 @@
+﻿import { readFile, writeFile } from 'node:fs/promises';
+const r='D:\\IA-Workspace\\Deepseek\\projects\\ai-compare-replica';
+let b=await readFile(r+'\\src\\background.js','utf8');
+b=b.replace("      case 'CS_HELLO': {\n        if (sender?.frameId !== 0) {\n          sendResponse({ job: null });\n          return;\n        }\n        diag('CS_HELLO', { href: String(message.href || '').slice(0, 120) });","      case 'CS_HELLO': {\n        if (sender?.frameId !== 0) {\n          sendResponse({ job: null });\n          return;\n        }");
+b=b.replace("        job.panels[provider.id].started = true;","        job.panels[provider.id].started = true;\n        diag('CS_JOB', { id: provider.id, jobId: job.id });");
+await writeFile(r+'\\src\\background.js',b,'utf8');
+let i=await readFile(r+'\\src\\content\\inject.js','utf8');
+i=i.replace("  let helloAttempts = 0;","  let helloAttempts = 0;\n  if (window.top !== window) return;");
+await writeFile(r+'\\src\\content\\inject.js',i,'utf8');
+console.log('ruido reduzido');
