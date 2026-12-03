@@ -1,0 +1,10 @@
+﻿import { readFile, writeFile } from 'node:fs/promises';
+const p = 'D:\\IA-Workspace\\Deepseek\\projects\\ai-compare-replica\\src\\core\\catalog.js';
+let t = await readFile(p, 'utf8');
+const at = t.indexOf("id: 'metaso'");
+if (at < 0) throw new Error('metaso nao encontrado');
+const capAt = t.indexOf('capture: CAP_GENERIC', at);
+if (capAt < 0) throw new Error('capture nao encontrada');
+t = t.slice(0, capAt) + "capture: capture(['.search-page', '[class*=\"search-page\"]', '[class*=\"searchRoot\"]'], ['[class*=\"markdown\"]', '[class*=\"rich-text\"]', '[class*=\"answer\"]', 'article p', 'p'])" + t.slice(capAt + 'capture: CAP_GENERIC'.length);
+await writeFile(p, t, 'utf8');
+console.log('metaso atualizada');

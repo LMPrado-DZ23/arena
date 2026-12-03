@@ -1,0 +1,60 @@
+{
+  "id": "metaso",
+  "typed": {
+    "ok": true,
+    "tag": "TEXTAREA"
+  },
+  "submitted": "button",
+  "chains": [
+    [
+      {
+        "tag": "div",
+        "cls": "searchRoot MuiBox-root css-a30lmw",
+        "attrs": {
+          "id": "searchRoot"
+        },
+        "textLen": 114
+      },
+      {
+        "tag": "body",
+        "cls": "client-desktop",
+        "attrs": {},
+        "textLen": 114
+      },
+      {
+        "tag": "html",
+        "cls": "medium light",
+        "attrs": {},
+        "textLen": 114
+      }
+    ],
+    [
+      {
+        "tag": "div",
+        "cls": "search-page MuiBox-root css-mkgnve",
+        "attrs": {},
+        "textLen": 114
+      },
+      {
+        "tag": "div",
+        "cls": "searchRoot MuiBox-root css-a30lmw",
+        "attrs": {
+          "id": "searchRoot"
+        },
+        "textLen": 114
+      },
+      {
+        "tag": "body",
+        "cls": "client-desktop",
+        "attrs": {},
+        "textLen": 114
+      },
+      {
+        "tag": "html",
+        "cls": "medium light",
+        "attrs": {},
+        "textLen": 114
+      }
+    ]
+  ]
+}

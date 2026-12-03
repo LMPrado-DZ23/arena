@@ -16,6 +16,7 @@ const CDP = process.env.ARENA_CDP || 'http://127.0.0.1:9223';
 const TOKEN = 'zq7calib';
 
 const sites = [
+  { id: 'metaso', url: 'https://metaso.cn/' },
   { id: 'chatgpt', url: 'https://chatgpt.com/' },
   { id: 'gemini', url: 'https://gemini.google.com/app' },
   { id: 'deepseek', url: 'https://chat.deepseek.com/' }

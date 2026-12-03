@@ -9,55 +9,61 @@
     [
       {
         "tag": "div",
-        "cls": "max-w-full overflow-hidden",
-        "attrs": {},
-        "textLen": 268
-      },
-      {
-        "tag": "aside",
-        "cls": "app-shell-left-panel pointer-events-auto relative flex overflow-visible browser:bg-surface max-[768p",
-        "attrs": {},
-        "textLen": 268
+        "cls": " touch-pan-y",
+        "attrs": {
+          "role": "listitem"
+        },
+        "textLen": 14
       },
       {
         "tag": "div",
-        "cls": "relative flex min-h-0 min-w-0 flex-1",
-        "attrs": {},
-        "textLen": 528
+        "cls": "flex flex-col",
+        "attrs": {
+          "role": "list"
+        },
+        "textLen": 311
       },
       {
         "tag": "div",
-        "cls": "relative flex max-h-full min-h-0 w-full flex-1 isolate",
+        "cls": "group/nav-list flex flex-col gap-nav-row-gap browser:not-empty:pb-px browser:[--nav-item-height:calc",
         "attrs": {},
-        "textLen": 528
+        "textLen": 311
+      },
+      {
+        "tag": "div",
+        "cls": "",
+        "attrs": {},
+        "textLen": 311
       }
     ],
     [
       {
         "tag": "div",
-        "cls": "select-none relative box-border flex h-full w-full isolate flex-col [contain:layout_paint] in-data-[",
+        "cls": "mb-px",
+        "attrs": {},
+        "textLen": 14
+      },
+      {
+        "tag": "div",
+        "cls": " touch-pan-y",
         "attrs": {
-          "id": "app-shell-sidebar"
+          "role": "listitem"
         },
-        "textLen": 268
+        "textLen": 14
       },
       {
         "tag": "div",
-        "cls": "max-w-full overflow-hidden",
-        "attrs": {},
-        "textLen": 268
-      },
-      {
-        "tag": "aside",
-        "cls": "app-shell-left-panel pointer-events-auto relative flex overflow-visible browser:bg-surface max-[768p",
-        "attrs": {},
-        "textLen": 268
+        "cls": "flex flex-col",
+        "attrs": {
+          "role": "list"
+        },
+        "textLen": 311
       },
       {
         "tag": "div",
-        "cls": "relative flex min-h-0 min-w-0 flex-1",
+        "cls": "group/nav-list flex flex-col gap-nav-row-gap browser:not-empty:pb-px browser:[--nav-item-height:calc",
         "attrs": {},
-        "textLen": 528
+        "textLen": 311
       }
     ]
   ]
