@@ -127,7 +127,7 @@
     // Reserva: muitos sites nao usam type=submit nem o seletor do catalogo.
     const candidates = [...document.querySelectorAll('button, [role="button"]')].filter((el) => {
       const label = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('data-testid') || ''} ${el.textContent || ''}`.toLowerCase();
-      return /(^|\s)(send|enviar|submit)(\s|$)/.test(label) && !el.disabled;
+      return /(^|\s)(send|enviar|submit|ask|perguntar|pesquisar|搜索|发送)(\s|$)/.test(label) && !el.disabled;
     });
     return candidates.find((el) => el.getBoundingClientRect().height > 10) || null;
   }

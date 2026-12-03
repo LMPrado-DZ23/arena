@@ -1,7 +1,11 @@
 ﻿import { readFile, writeFile } from 'node:fs/promises';
 const root = 'D:\\IA-Workspace\\Deepseek\\projects\\ai-compare-replica';
 const harness = JSON.parse(await readFile(root + '\\docs\\evidence\\inject-harness.json', 'utf8'));
-const green = harness.filter((row) => row.first?.ok && (row.first.text || '').length >= 2 && row.second?.ok && (row.second.text || '').length >= 2).map((row) => row.id);
+const green = harness
+  .filter((row) => row.first?.ok && row.second?.ok)
+  .filter((row) => (row.first.text || '').length >= 2 && (row.second.text || '').length >= 2)
+  .filter((row) => row.first.text !== row.second.text)
+  .map((row) => row.id);
 const partial = harness.filter((row) => !green.includes(row.id) && row.first?.ok).map((row) => row.id);
 const p = root + '\\src\\core\\catalog.js';
 let t = await readFile(p, 'utf8');

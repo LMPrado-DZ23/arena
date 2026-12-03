@@ -229,7 +229,7 @@
     "id": "metaso",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque a luz solar branca é composta por várias cores e, ao passar pela atmosfera, as moléculas do ar dispersam muito mais fortemente a luz azul (de comprimento de onda mais curto) do que as outras cores — fenômeno conhecido como espalhamento de Rayleigh \n.",
+      "text": "文本\n好看\nExplique em uma frase por que o céu é azul.\n全网\n文库\n学术\n图片\n视频\n播客\n展开讲讲\n生成幻灯片\n展示海报\n深度研究\n互动网页\n内容由AI生成，请仔细甄别",
       "error": "",
       "meta": {
         "submit": "enter (sem confirmacao)",
@@ -238,17 +238,21 @@
       }
     },
     "second": {
-      "ok": false,
-      "text": "",
-      "error": "sem resposta utilizavel (best=0, baseline=270, cands=3)",
-      "meta": null
+      "ok": true,
+      "text": "文本\n好看\nExplique em uma frase o que é fotossíntese.\n全网\n文库\n学术\n图片\n视频\n播客\n展开讲讲\n生成幻灯片\n展示海报\n深度研究\n互动网页\n内容由AI生成，请仔细甄别",
+      "error": "",
+      "meta": {
+        "submit": "enter",
+        "editor": "",
+        "cands": 3
+      }
     },
     "error": "",
     "diag": {
       "editor": "",
       "turns": 0,
       "articles": 0,
-      "tail": " o céu é azul? Como o cientista John Tyndall descobriu a resposta com instrumentos simples\n天空为什么是蓝色的？七个角度分析，看完恍然大悟\nPor que é azul o céu?\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
+      "tail": "文本\n好看\nExplique em uma frase por que o céu é azul.\n全网\n文库\n学术\n图片\n视频\n播客\n展开讲讲\n生成幻灯片\n展示海报\n深度研究\n互动网页\n内容由AI生成，请仔细甄别\n返回\n微信扫码，登录后继续搜索\n\n手机验证\n\n账号密码"
     }
   },
   {
