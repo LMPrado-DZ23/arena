@@ -44,6 +44,7 @@ for (const id of ids) {
 
     await page.addInitScript(() => {
       window.__reports = [];
+      window.__arenaReport = (message) => window.__reports.push(message);
       window.__listener = null;
       window.chrome = {
         runtime: {

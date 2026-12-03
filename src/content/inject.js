@@ -281,6 +281,14 @@
 
   function report(message) {
     try {
+      if (typeof window.__arenaReport === 'function') {
+        window.__arenaReport(message);
+        return;
+      }
+    } catch {
+      /* canal de teste indisponivel */
+    }
+    try {
       chrome.runtime.sendMessage(message);
     } catch {
       /* worker dormindo */
