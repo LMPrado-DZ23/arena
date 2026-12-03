@@ -1,0 +1,20 @@
+﻿import { chromium } from 'playwright';
+const r='D:/IA-Workspace/Deepseek/projects/ai-compare-replica';
+const ctx=await chromium.launchPersistentContext(r+'/.tmp/pw-profile',{headless:false,args:[`--disable-extensions-except=${r}/dist`,`--load-extension=${r}/dist`,'--no-first-run']});
+const w=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:15000});
+const id=new URL(w.url()).host;
+const p=await ctx.newPage();
+await p.goto(`chrome-extension://${id}/ui/compare.html?providers=gemini`,{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(8000);
+await p.evaluate(async()=>{await chrome.storage.local.remove('diagLog');const m=document.getElementById('modelsPanel');m.removeAttribute('hidden');document.getElementById('prompt').value='Responda em uma frase por que o ceu e azul';const b=document.getElementById('runTabs');b.disabled=false;b.click();});
+await p.waitForTimeout(100000);
+const out=await p.evaluate(async()=>{
+  const store=await import('/core/store.js');
+  const runs=await store.listRuns();
+  const {diagLog}=await chrome.storage.local.get('diagLog');
+  const types=(diagLog||[]).map(e=>e.type+(e.step?(':'+e.step):'')).filter(t=>!/CS_READY|CS_HELLO/.test(t));
+  const panel=runs[0]?.panels?.[0];
+  return {types:types.slice(-8), status:panel?.status, len:(panel?.text||'').length};
+});
+console.log('OUT='+JSON.stringify(out));
+await ctx.close();
