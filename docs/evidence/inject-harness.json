@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chatgpt",
+    "first": {
+      "ok": true,
+      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "error": ""
+    },
+    "second": {
+      "ok": true,
+      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "error": ""
+    },
+    "error": "",
+    "diag": {
+      "editor": "\n",
+      "turns": 0,
+      "articles": 0,
+      "tail": "a luz azul do Sol mais do que as outras cores.\n\nConverter em PDF\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
+    }
+  },
+  {
+    "id": "gemini",
+    "first": {
+      "ok": true,
+      "text": "O céu é azul porque os gases e partículas da atmosfera espalham mais fortemente a luz azul do Sol, de ondas mais curtas, em todas as direções (o espalhamento de Rayleigh).",
+      "error": ""
+    },
+    "second": {
+      "ok": true,
+      "text": "O céu é azul porque os gases e partículas da atmosfera espalham mais fortemente a luz azul do Sol, de ondas mais curtas, em todas as direções (o espalhamento de Rayleigh).",
+      "error": ""
+    },
+    "error": "",
+    "diag": {
+      "editor": "\n",
+      "turns": 0,
+      "articles": 0,
+      "tail": "as as direções (o espalhamento de Rayleigh).\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
+    }
+  }
+]

@@ -370,9 +370,10 @@
 
     try {
       const baselineList = readCandidates(config.capture || {})
-        .map((candidate) => String(candidate.text || '').trim())
+        .map((value) => String(value || '').trim())
         .filter(Boolean);
       const baselineSet = new Set(baselineList);
+      const baselineCount = baselineList.length;
       const baselineLongest = baselineList.sort((a, b) => b.length - a.length)[0] || '';
 
       // O que conta como resposta nova: texto que nao existia antes e que nao seja
@@ -405,10 +406,18 @@
 
       while (Date.now() - startedAt < captureMs) {
         await sleep(pollMs);
+        const candidates = readCandidates(config.capture || {}).map((value) => String(value || '').trim());
         let fresh = '';
-        for (const candidate of readCandidates(config.capture || {})) {
-          const part = freshPart(candidate.text);
-          if (part.length > fresh.length) fresh = part;
+        // 1) mensagens que passaram a existir depois do envio (ordem do DOM)
+        for (const candidate of candidates.slice(baselineCount)) {
+          if (candidate.length > fresh.length) fresh = candidate;
+        }
+        // 2) mesmo container cresceu: isola o trecho novo
+        if (!fresh) {
+          for (const candidate of candidates) {
+            const part = freshPart(candidate);
+            if (part.length > fresh.length) fresh = part;
+          }
         }
         if (!fresh) continue;
         const promptText = String(prompt || '').trim();
@@ -427,11 +436,11 @@
           report({ type: 'CS_PROGRESS', jobId, providerId, text: best });
         }
 
-        if (stable >= stableRounds && best.length >= 12) break;
+        if (stable >= stableRounds && best.length >= 2) break;
       }
 
-      if (best.length < 12) {
-        report({ type: 'CS_DONE', jobId, providerId, ok: false, error: 'sem resposta utilizavel na captura' });
+      if (best.length < 2) {
+        report({ type: 'CS_DONE', jobId, providerId, ok: false, error: `sem resposta utilizavel (best=${best.length}, baseline=${baselineLongest.length}, cands=${readCandidates(config.capture || {}).length})` });
         return;
       }
 
