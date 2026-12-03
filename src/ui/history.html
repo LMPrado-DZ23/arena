@@ -34,14 +34,14 @@
       </aside>
 
       <main class="main">
-        <h1 class="page-title">Histórico</h1>
+        <h1 class="page-title" data-i18n="history">Histórico</h1>
         <section class="card" aria-labelledby="listTitle">
           <h2 class="section-title" id="listTitle">Execuções salvas</h2>
           <div class="list" id="runs"></div>
           <p class="hint" id="empty" hidden>Nada salvo ainda. Rode uma comparação na tela inicial.</p>
           <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
-            <button class="btn" type="button" id="export">Exportar JSON</button>
-            <button class="btn danger" type="button" id="clear">Limpar</button>
+            <button class="btn" type="button" id="export" data-i18n="exportJson">Exportar JSON</button>
+            <button class="btn danger" type="button" id="clear" data-i18n="clear">Limpar</button>
           </div>
         </section>
       </main>
@@ -49,5 +49,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="history.js"></script>
+      <script type="module" src="i18n-boot.js"></script>
   </body>
 </html>
