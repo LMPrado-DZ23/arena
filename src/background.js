@@ -221,6 +221,8 @@ async function createJob(prompt, providerIds, file = null) {
 }
 
 async function openProviderTabs(prompt, providerIds) {
+  diag('TAB_OPEN_START', { ids });
+
   let opened = 0;
   for (const providerId of providerIds) {
     const provider = getProvider(providerId);
@@ -334,6 +336,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse(await openProviderTabs(job?.prompt || '', ids));
         return;
       }
+      case 'CS_INIT': {
+        diag('CS_INIT', { href: String(message.href || '').slice(0, 120) });
+        sendResponse({ ok: true });
+        return;
+      }
+
       case 'CS_READY': {
         diag('CS_READY', { href: String(message.href || '').slice(0, 120), composer: Boolean(message.hasComposer), len: Number(message.contentLen) || 0 });
         const readyProvider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
@@ -350,6 +358,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
 
       case 'CS_HELLO': {
+        if (sender?.frameId !== 0) {
+          sendResponse({ job: null });
+          return;
+        }
         diag('CS_HELLO', { href: String(message.href || '').slice(0, 120) });
         const provider = PROVIDERS.find((item) => message.href && message.href.startsWith(item.origin));
         if (!provider) {

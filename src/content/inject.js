@@ -558,6 +558,7 @@ try {
     return rect.width > 40 && rect.height > 10;
   });
   const contentLen = (document.body?.innerText || '').trim().length;
+  chrome.runtime.sendMessage({ type: 'CS_INIT', href: location.href }).catch(() => {});
   chrome.runtime.sendMessage({ type: 'CS_READY', href: location.href, hasComposer, contentLen }).catch(() => {});
 } catch {
   /* sem runtime (aba comum) */
