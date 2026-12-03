@@ -27,22 +27,22 @@
       "selector": "div.ds-markdown",
       "auth": "",
       "cls": "ds-markdown",
-      "len": 125,
-      "sample": "We need answer only \"calibragem 123\"? User says Responda apenas: calibragem 123. Likely wa"
+      "len": 223,
+      "sample": "We need answer only. User says \"Responda apenas: calibragem 123\" Portuguese: \"Answer only:"
     },
     {
       "selector": "p.ds-markdown-paragraph",
       "auth": "",
       "cls": "ds-markdown-paragraph",
-      "len": 125,
-      "sample": "We need answer only \"calibragem 123\"? User says Responda apenas: calibragem 123. Likely wa"
+      "len": 223,
+      "sample": "We need answer only. User says \"Responda apenas: calibragem 123\" Portuguese: \"Answer only:"
     },
     {
       "selector": "div.ds-message._63c77b1",
       "auth": "",
       "cls": "ds-message _63c77b1",
-      "len": 163,
-      "sample": "Thought for 1 second We need answer only \"calibragem 123\"? User says Responda apenas: cali"
+      "len": 261,
+      "sample": "Thought for 1 second We need answer only. User says \"Responda apenas: calibragem 123\" Port"
     }
   ],
   "error": "",

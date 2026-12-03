@@ -17,7 +17,7 @@
       "sample": "calibragem 123"
     },
     {
-      "selector": "#model-response-message-contentr_9e2dc0cbe355c3e9",
+      "selector": "#model-response-message-contentr_25afcc8448ffe256",
       "auth": "",
       "cls": "markdown markdown-main-panel md-content enable-luminous-fast-follows enable-updated-hr-color",
       "len": 14,
@@ -38,37 +38,37 @@
       "sample": "O Gemini disse calibragem 123"
     },
     {
-      "selector": "response-container.ng-tns-c2685371154-11.reduced-bottom-padding.enable-lr26-response-chrome-updates",
+      "selector": "response-container.ng-tns-c1913526106-11.reduced-bottom-padding.enable-lr26-response-chrome-updates",
       "auth": "",
-      "cls": "ng-tns-c2685371154-11 reduced-bottom-padding enable-lr26-response-chrome-updates enable-luminous-sou",
+      "cls": "ng-tns-c1913526106-11 reduced-bottom-padding enable-lr26-response-chrome-updates enable-luminous-sou",
       "len": 30,
       "sample": "O Gemini disse calibragem 123"
     },
     {
-      "selector": "div.response-container.response-container-with-gpi.ng-tns-c2685371154-11",
+      "selector": "div.response-container.response-container-with-gpi.ng-tns-c1913526106-11",
       "auth": "",
-      "cls": "response-container response-container-with-gpi ng-tns-c2685371154-11 no-background response-containe",
+      "cls": "response-container response-container-with-gpi ng-tns-c1913526106-11 no-background response-containe",
       "len": 30,
       "sample": "O Gemini disse calibragem 123"
     },
     {
-      "selector": "div.presented-response-container.ng-tns-c2685371154-11",
+      "selector": "div.presented-response-container.ng-tns-c1913526106-11",
       "auth": "",
-      "cls": "presented-response-container ng-tns-c2685371154-11",
+      "cls": "presented-response-container ng-tns-c1913526106-11",
       "len": 30,
       "sample": "O Gemini disse calibragem 123"
     },
     {
-      "selector": "div.response-container-content.ng-tns-c2685371154-11",
+      "selector": "div.response-container-content.ng-tns-c1913526106-11",
       "auth": "",
-      "cls": "response-container-content ng-tns-c2685371154-11",
+      "cls": "response-container-content ng-tns-c1913526106-11",
       "len": 30,
       "sample": "O Gemini disse calibragem 123"
     },
     {
-      "selector": "div.response-content.ng-tns-c2685371154-11",
+      "selector": "div.response-content.ng-tns-c1913526106-11",
       "auth": "",
-      "cls": "response-content ng-tns-c2685371154-11",
+      "cls": "response-content ng-tns-c1913526106-11",
       "len": 30,
       "sample": "O Gemini disse calibragem 123"
     },
@@ -94,7 +94,7 @@
       "sample": "Você disse Responda apenas: calibragem 123 Responda apenas: calibragem 123 O Gemini disse "
     },
     {
-      "selector": "#\\39 e2dc0cbe355c3e9",
+      "selector": "#\\32 5afcc8448ffe256",
       "auth": "",
       "cls": "conversation-container message-actions-hover-boundary ng-star-inserted",
       "len": 107,
@@ -103,8 +103,8 @@
     {
       "selector": "chat-app.side-nav-open.enable-lr26-markdown-styling.lr26",
       "auth": "",
-      "cls": "side-nav-open enable-lr26-markdown-styling lr26 ng-tns-c3012342329-0",
-      "len": 598,
+      "cls": "side-nav-open enable-lr26-markdown-styling lr26 ng-tns-c282810139-0",
+      "len": 667,
       "sample": "Gemini Nova conversa Biblioteca Imagens Programado Personalizar Mais Notebooks Novo notebo"
     }
   ],

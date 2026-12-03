@@ -1,0 +1,15 @@
+{
+  "id": "grok",
+  "status": "ok",
+  "candidates": [],
+  "error": "",
+  "typed": {
+    "ok": true,
+    "tag": "DIV",
+    "cls": "tiptap ProseMirror grok-3ajldb grok-12ycb6n grok-13i7bl2 grok-jbqb8w grok-ng3xce"
+  },
+  "submitted": {
+    "via": "button",
+    "label": "Enviar chat-submit"
+  }
+}

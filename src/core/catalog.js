@@ -65,11 +65,13 @@ function chatSteps(input, submit, options = {}) {
  * exigem login, captcha ou estão fora do ar — não porque o seletor esteja errado.
  */
 // Verificadas com o content script real: duas perguntas seguidas capturadas.
+// Verificadas com o content script real: duas perguntas seguidas capturadas.
 const VERIFIED_IDS = new Set([
   'poe',
   'chatgpt',
   'gemini',
-  'deepseek'
+  'deepseek',
+  'perplexity'
 ]);
 
 /**

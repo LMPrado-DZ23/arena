@@ -166,5 +166,77 @@
       "articles": 0,
       "tail": "imento de onda) do que as outras cores, fazendo essa luz chegar aos nossos olhos vindas de todas as direções.\n\nDeepThink\nSearch\nAI-generated, for reference only"
     }
+  },
+  {
+    "id": "kimi",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "timeout no CS_DONE"
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "timeout no CS_DONE"
+    },
+    "error": "",
+    "diag": {
+      "editor": "quero criar um sistema de notas fiscais propria estou com es",
+      "turns": 0,
+      "articles": 0,
+      "tail": " Research\nDocs\nBuild\nSheets\nDesign\nAI-generated, for reference only\n© 2026 Moonshot AI\n京ICP备2023011302号-14\n京B2-20240852\n京公网安备11010802043150号\nExplore inspiration"
+    }
+  },
+  {
+    "id": "perplexity",
+    "first": {
+      "ok": true,
+      "text": "Pro\nPrévia gratuita da busca avançada ativada.\nSaiba mais\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "",
+        "cands": 2
+      }
+    },
+    "second": {
+      "ok": true,
+      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz do Sol, água e gás carbônico para produzir glicose e liberar oxigênio.\neducacao.globo\n+1",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "\n",
+        "cands": 3
+      }
+    },
+    "error": "",
+    "diag": {
+      "editor": "\n",
+      "turns": 0,
+      "articles": 0,
+      "tail": " a cor real do sol\nPor que o mar é azul\nFontes\n10\nPro\nPrévia gratuita da busca avançada ativada.\nSaiba mais\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo"
+    }
+  },
+  {
+    "id": "qwen",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=10, cands=5)",
+      "meta": null
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=10, cands=5)",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "Explique em uma frase por que o céu é azul.",
+      "turns": 0,
+      "articles": 0,
+      "tail": "r?\nAutomático\nAo utilizar Qwen, aceita os nossos Termos de uso e Acordo de privacidade.\nConfirme sua idade para continuar\nEm que ano você nasceu?\n2000\nContinuar"
+    }
   }
 ]

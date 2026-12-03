@@ -14,6 +14,7 @@ const out = join(root, 'docs', 'evidence');
 const CDP = process.env.ARENA_CDP || 'http://127.0.0.1:9223';
 
 const sites = [
+  { id: 'grok', url: 'https://grok.com/' },
   { id: 'chatgpt', url: 'https://chatgpt.com/' },
   { id: 'gemini', url: 'https://gemini.google.com/app' },
   { id: 'deepseek', url: 'https://chat.deepseek.com/' }
