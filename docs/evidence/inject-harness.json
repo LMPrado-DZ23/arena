@@ -227,9 +227,29 @@
   },
   {
     "id": "metaso",
-    "first": null,
-    "second": null,
-    "error": "page.goto: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://metaso.cn/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    "first": {
+      "ok": true,
+      "text": "O céu é azul porque a luz solar branca é composta por várias cores e, ao passar pela atmosfera, as moléculas do ar dispersam muito mais fortemente a luz azul (de comprimento de onda mais curto) do que as outras cores — fenômeno conhecido como espalhamento de Rayleigh \n.",
+      "error": "",
+      "meta": {
+        "submit": "enter (sem confirmacao)",
+        "editor": "Explique em uma frase por que o céu é az",
+        "cands": 3
+      }
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=270, cands=3)",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "",
+      "turns": 0,
+      "articles": 0,
+      "tail": " o céu é azul? Como o cientista John Tyndall descobriu a resposta com instrumentos simples\n天空为什么是蓝色的？七个角度分析，看完恍然大悟\nPor que é azul o céu?\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
+    }
   },
   {
     "id": "minimax",
@@ -251,6 +271,28 @@
       "turns": 0,
       "articles": 0,
       "tail": "or a smoother, more consistent experience.\nTry it now\nNew MiniMax Desktop\nRemembers your habits, builds Agent teams, automates the repetitive work.\nDownload Now"
+    }
+  },
+  {
+    "id": "arena",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=0, cands=1)",
+      "meta": null
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "sem resposta utilizavel (best=0, baseline=43, cands=1)",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "Explique em uma frase por que o céu é azul.",
+      "turns": 0,
+      "articles": 0,
+      "tail": "Google\nOR\nContinue with email\nYes, keep me posted on what's new\n\nBy signing up for this service, you agree to the Terms and have read our Privacy Policy.\n\nClose"
     }
   }
 ]

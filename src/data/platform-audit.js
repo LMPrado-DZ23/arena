@@ -11,7 +11,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 147,
     "failure": ""
   },
@@ -23,7 +23,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 161,
     "failure": ""
   },
@@ -35,7 +35,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:45:56.886Z",
+    "runCheckedAt": "2026-12-03T02:50:39.513Z",
     "chars": 0,
     "failure": "sem resposta utilizavel (best=0, baseline=0, cands=0)"
   },
@@ -55,7 +55,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 287,
     "failure": ""
   },
@@ -82,10 +82,10 @@ export const PLATFORM_AUDIT = {
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
-    "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:45:56.890Z",
-    "chars": 0,
-    "failure": "sem captura"
+    "run": "respondeu (1 de 2)",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
+    "chars": 270,
+    "failure": "segunda rodada falhou"
   },
   "yiyan": {
     "iframe": "ok",
@@ -109,7 +109,11 @@ export const PLATFORM_AUDIT = {
     "composer": true,
     "siteStatus": "composer-ok",
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
-    "note": ""
+    "note": "",
+    "run": "falhou",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
+    "chars": 0,
+    "failure": "sem resposta utilizavel (best=0, baseline=0, cands=1)"
   },
   "nanoai": {
     "iframe": "vazio",
@@ -135,7 +139,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 0,
     "failure": "sem captura"
   },
@@ -155,7 +159,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:45:56.890Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 0,
     "failure": "sem resposta utilizavel (best=0, baseline=10, cands=5)"
   },
@@ -191,7 +195,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 194,
     "failure": ""
   },
@@ -203,7 +207,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (2 rodadas)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 156,
     "failure": ""
   },
@@ -215,7 +219,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "respondeu (1 de 2)",
-    "runCheckedAt": "2026-12-03T02:45:56.889Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 28,
     "failure": "segunda rodada falhou"
   },
@@ -235,7 +239,7 @@ export const PLATFORM_AUDIT = {
     "siteCheckedAt": "2026-12-02T21:45:33.767Z",
     "note": "",
     "run": "falhou",
-    "runCheckedAt": "2026-12-03T02:45:56.890Z",
+    "runCheckedAt": "2026-12-03T02:50:39.516Z",
     "chars": 0,
     "failure": "waitFor: elemento nao encontrado"
   }
