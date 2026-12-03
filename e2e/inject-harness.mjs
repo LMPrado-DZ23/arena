@@ -61,7 +61,7 @@ for (const id of ids) {
       };
     });
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(11000);
     await page.evaluate(`(function(){${source}})()`);
     await page.waitForTimeout(500);
 
