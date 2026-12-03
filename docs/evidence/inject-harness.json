@@ -111,7 +111,7 @@
     "id": "gemini",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque os gases da atmosfera terrestre espalham a luz azul do sol com muito mais intensidade do que as outras cores, devido ao seu comprimento de onda mais curto.",
+      "text": "O céu é azul porque os gases e partículas da atmosfera espalham a luz azul do Sol, que tem comprimento de onda mais curto, com muito mais intensidade do que as outras cores do espectro visível.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -121,7 +121,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz solar para transformar água e gás carbônico em glicose e oxigênio.",
+      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a energia da luz solar para transformar água e gás carbônico em glicose e oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -134,7 +134,7 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "evido ao seu comprimento de onda mais curto.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
+      "tail": " do que as outras cores do espectro visível.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
     }
   },
   {
@@ -177,7 +177,7 @@
     "id": "perplexity",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque a luz solar, ao atravessar a atmosfera, é mais",
+      "text": "O céu é azul porque a atmosfera espalha mais a luz azul do Sol do que as outras cores — o chamado espalhamento de Rayleigh — e essa luz azul chega aos nossos olhos vindas de todas as direções.\ngov",
       "error": "",
       "meta": {
         "submit": "button",
@@ -187,7 +187,7 @@
     },
     "second": {
       "ok": true,
-      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam luz solar, água e dióxido de carbono para produzir glicose e liberar oxigênio.\nsme.goiania.go.gov\n+1",
+      "text": "Fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz do Sol, água e dióxido de carbono para produzir glicose (energia química) e liberar oxigênio.\nsme.goiania.go.gov",
       "error": "",
       "meta": {
         "submit": "button",
@@ -200,7 +200,7 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "ayleigh\nPor que o céu não parece violeta\nQual é a cor real do Sol\nO céu de outros planetas é azul\nFontes\n10\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo"
+      "tail": " olho humano enxerga as cores\nO que é o espalhamento de Rayleigh\nPor que o céu não parece violeta\nFontes\n10\n\n\n\n\nPergunte um seguimento\nPesquisar\nComputer\nModelo"
     }
   },
   {
