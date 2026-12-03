@@ -308,5 +308,46 @@
       "articles": 0,
       "tail": "Google\nOR\nContinue with email\nYes, keep me posted on what's new\n\nBy signing up for this service, you agree to the Terms and have read our Privacy Policy.\n\nClose"
     }
+  },
+  {
+    "id": "lmarena",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "timeout no CS_DONE (ultima etapa: ?)"
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "timeout no CS_DONE (ultima etapa: ?)"
+    },
+    "error": "",
+    "diag": {
+      "editor": "Explique em uma frase o que é fotossíntese.",
+      "turns": 0,
+      "articles": 0,
+      "tail": "sensitive information that you would not want to be shared publicly. By continuing to use our Services, you acknowledge and direct us to engage in such sharing."
+    }
+  },
+  {
+    "id": "huggingchat",
+    "first": {
+      "ok": false,
+      "text": "",
+      "error": "timeout no CS_DONE (ultima etapa: ?)"
+    },
+    "second": {
+      "ok": false,
+      "text": "",
+      "error": "waitFor: elemento nao encontrado",
+      "meta": null
+    },
+    "error": "",
+    "diag": {
+      "editor": "",
+      "turns": 0,
+      "articles": 0,
+      "tail": "e account to use \nHuggingChat.\nUsername or Email address\nPassword\nForgot your password?\nLogin\n\nDon't have an account? Sign Up\n\nUnlock SSO with Team & Enterprise"
+    }
   }
 ]
