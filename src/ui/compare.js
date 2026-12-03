@@ -644,6 +644,7 @@ async function init() {
   state.remote = remotePair && remoteRequest ? { pairId: remotePair, requestId: remoteRequest } : null;
 
   fillTemplates();
+  applyTranslations(document, state.settings.locale || 'pt-BR');
 
   // DNR tem que estar ativa ANTES de criar os iframes — senão o primeiro load
   // bate no XFO/CSP e o painel fica com a página de erro do Chrome.

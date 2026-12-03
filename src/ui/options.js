@@ -1,4 +1,5 @@
 import { PROVIDERS } from '../core/catalog.js';
+import { applyTranslations, normalizeLocale } from '../core/i18n.js';
 import { BRAND } from '../core/brand.js';
 import { PRESETS, detectProtocol, isHttpUrl } from '../core/analyze.js';
 import { plural } from '../core/ptbr.js';

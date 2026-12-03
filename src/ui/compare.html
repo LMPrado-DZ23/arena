@@ -20,7 +20,7 @@
           <button id="runTabs" type="button" class="ghost">Abrir em abas</button>
           <button id="openOptions" type="button" class="ghost">Configurações</button>
           <button id="openHistory" type="button" class="ghost">Histórico</button>
-          <button id="openTimelineBtn" type="button" class="ghost">Linha do tempo</button>
+          <button id="openTimelineBtn" type="button" class="ghost" data-i18n="timeline">Linha do tempo</button>
           <a id="openGeo" class="ghost" href="report.html" target="_blank" rel="noopener">GEO</a>
         </div>
         <div id="chips" class="chips" role="group" aria-label="Plataformas"></div>
@@ -35,11 +35,11 @@
         <input id="fileInput" type="file" hidden />
         <span id="fileName" class="bar-file" hidden></span>
         <label class="sr-only" for="prompt">Pergunta</label>
-        <input id="prompt" type="text" placeholder="Digite sua pergunta…" />
+        <input id="prompt" type="text" placeholder="Digite sua pergunta…" data-i18n-placeholder="promptPlaceholder" />
         <button id="refreshPanels" type="button" class="bar-icon" title="Recarregar plataformas" aria-label="Recarregar">⟳</button>
         <button id="analysisToggle" type="button" class="bar-icon" title="Análise" aria-label="Abrir análise">∑</button>
         <button id="accountButton" type="button" class="bar-avatar" title="Conta" aria-label="Conta">AR</button>
-        <button id="run" type="submit" class="bar-run">Comparar</button>
+        <button id="run" type="submit" class="bar-run" data-i18n="compare">Comparar</button>
       </form>
 
       <details class="analysis drawer" id="analysisDrawer">
