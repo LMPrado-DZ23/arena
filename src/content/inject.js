@@ -456,6 +456,15 @@
             if (part.length > fresh.length) fresh = part;
           }
         }
+
+        // 3) container mudou sem prefixo comum (nova resposta no topo):
+        // remove o texto antigo e fica com o que sobrou.
+        if (!fresh && baselineLongest) {
+          const altered = candidates
+            .filter((candidate) => candidate && candidate !== baselineLongest)
+            .sort((a, b) => b.length - a.length)[0];
+          if (altered) fresh = altered.split(baselineLongest).join(' ').trim().slice(-600);
+        }
         if (!fresh) continue;
         const promptText = String(prompt || '').trim();
         if (promptText && fresh.startsWith(promptText)) fresh = fresh.slice(promptText.length).trim();

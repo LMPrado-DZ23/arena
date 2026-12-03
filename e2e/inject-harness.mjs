@@ -107,7 +107,7 @@ for (const id of ids) {
     record.second = await run(`job_${Date.now()}_b`, 'Explique em uma frase o que é fotossíntese.');
     results.push(record);
     console.log(
-`${id}: 1ª=${record.first.ok ? 'ok' : 'falha'} (${record.first.text.length}c) meta1=${JSON.stringify(record.first.meta)} · 2ª=${record.second.ok ? 'ok' : 'falha'} (${record.second.text.length}c) meta2=${JSON.stringify(record.second.meta)}`
+`${id}: 1ª=${record.first.ok ? 'ok' : 'falha'} (${record.first.text.length}c) meta1=${JSON.stringify(record.first.meta)} · 2ª=${record.second.ok ? 'ok' : 'falha'} (${record.second.text.length}c) meta2=${JSON.stringify(record.second.meta)} erro2="${(record.second.error||'').slice(0,90)}"`
     );
   } catch (error) {
     record.error = String(error?.message || error).slice(0, 200);

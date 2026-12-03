@@ -243,7 +243,7 @@
     "id": "metaso",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque a luz do sol, ao atravessar a atmosfera, é espalhada pelas moléculas de ar de forma muito mais intensa nos comprimentos de onda curtos (como o azul) do que nos longos, o que faz o céu parecer azul para nós.",
+      "text": "O céu é azul porque a luz do Sol, embora contenha todas as cores, tem o componente azul de comprimento de onda mais curto, que é espalhado mais intensamente pelas moléculas e partículas da atmosfera terrestre (fenômeno conhecido como espalhamento de Rayleigh), fazendo com que essa luz azul chegue aos nossos olhos vinda de todas as direções \n.",
       "error": "",
       "meta": {
         "submit": "enter (sem confirmacao)",
@@ -254,7 +254,7 @@
     "second": {
       "ok": false,
       "text": "",
-      "error": "sem resposta utilizavel (best=0, baseline=226, cands=3)",
+      "error": "sem resposta utilizavel (best=0, baseline=344, cands=3)",
       "meta": null
     },
     "error": "",
@@ -262,7 +262,7 @@
       "editor": "",
       "turns": 0,
       "articles": 0,
-      "tail": "ntensa nos comprimentos de onda curtos (como o azul) do que nos longos, o que faz o céu parecer azul para nós.\n\n展开讲讲\n生成幻灯片\n展示海报\n来源\n脑图\n大纲\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
+      "tail": "ista John Tyndall descobriu a resposta com instrumentos simples\n为什么天空是蓝色（十秒钟解释） - minutephysics_哔哩哔哩_bilibili\n¿Por qué el cielo es azul?\n深度研究\n互动网页\n内容由AI生成，请仔细甄别"
     }
   },
   {
