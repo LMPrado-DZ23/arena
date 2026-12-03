@@ -1,0 +1,12 @@
+﻿import { readFile, writeFile } from 'node:fs/promises';
+const root = 'D:\\IA-Workspace\\Deepseek\\projects\\ai-compare-replica';
+const i = root + '\\src\\content\\inject.js';
+let s = await readFile(i, 'utf8');
+s = s.replace("      report({\n        type: 'CS_DONE',\n        jobId,\n        providerId,\n        ok: true,\n        text: best,", "      report({\n        type: 'CS_DONE',\n        jobId,\n        providerId,\n        ok: true,\n        text: best,\n        meta: { submit: state.lastSubmit, editor: readEditorText(state.editor).slice(0, 40), cands: readCandidates(config.capture || {}).length },");
+await writeFile(i, s, 'utf8');
+const h = root + '\\e2e\\inject-harness.mjs';
+let t = await readFile(h, 'utf8');
+t = t.replace("if (done) return { ok: done.ok, text: done.text || '', error: done.error || '' };", "if (done) return { ok: done.ok, text: done.text || '', error: done.error || '', meta: done.meta || null };");
+t = t.replace("(record.second.text.length}c) erro2=", "(record.second.text.length}c) meta2=${JSON.stringify(record.second.meta)} erro2=");
+await writeFile(h, t, 'utf8');
+console.log('meta adicionada');

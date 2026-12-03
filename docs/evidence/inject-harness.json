@@ -3,40 +3,30 @@
     "id": "chatgpt",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque a atmosfera espalha mais a luz azul do Sol do que as outras cores.",
-      "error": ""
+      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "",
+        "cands": 1
+      }
     },
     "second": {
       "ok": true,
-      "text": "O céu é azul porque a atmosfera espalha mais a luz azul do Sol do que as outras cores.",
-      "error": ""
+      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "",
+        "cands": 1
+      }
     },
     "error": "",
     "diag": {
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "ores.\n\nConverter em PDF\nEsta conversa está sendo útil até agora?\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
-    }
-  },
-  {
-    "id": "gemini",
-    "first": {
-      "ok": true,
-      "text": "O céu é azul porque a atmosfera da Terra espalha a luz azul do Sol, que tem comprimento de onda mais curto, com muito mais intensidade do que as outras cores.",
-      "error": ""
-    },
-    "second": {
-      "ok": true,
-      "text": "O céu é azul porque a atmosfera da Terra espalha a luz azul do Sol, que tem comprimento de onda mais curto, com muito mais intensidade do que as outras cores.",
-      "error": ""
-    },
-    "error": "",
-    "diag": {
-      "editor": "\n",
-      "turns": 0,
-      "articles": 0,
-      "tail": "ito mais intensidade do que as outras cores.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
+      "tail": "a luz azul do Sol mais do que as outras cores.\n\nConverter em PDF\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
     }
   }
 ]

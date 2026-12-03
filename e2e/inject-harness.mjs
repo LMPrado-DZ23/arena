@@ -82,7 +82,7 @@ for (const id of ids) {
         const done = await page.evaluate(() =>
           (window.__reports || []).find((item) => item.type === 'CS_DONE')
         );
-        if (done) return { ok: done.ok, text: done.text || '', error: done.error || '' };
+        if (done) return { ok: done.ok, text: done.text || '', error: done.error || '', meta: done.meta || null };
       }
       return { ok: false, text: '', error: 'timeout no CS_DONE' };
     }

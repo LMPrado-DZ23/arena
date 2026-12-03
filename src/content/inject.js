@@ -156,53 +156,55 @@
   }
 
   async function runSubmit(step, editor, prompt) {
-    const strategies = step.strategies.length ? step.strategies : ['button', 'enter'];
     const deadline = Date.now() + Math.min(step.timeoutMs, 30000);
+    const cleared = () => !editor || readEditorText(editor).trim() === '';
     let used = '';
 
-    for (const strategy of strategies) {
-      let action = null;
-      if (strategy === 'button') {
+    const waitEnabled = async (ms) => {
+      const until = Date.now() + ms;
+      while (Date.now() < until) {
         const button = submitButton(step.submitSelectors);
-        if (button) {
+        if (button && !button.disabled && button.getAttribute('aria-disabled') !== 'true') return button;
+        await sleep(250);
+      }
+      return null;
+    };
+
+    const attempts = [...(step.strategies.length ? step.strategies : ['button', 'enter'])];
+    if (!attempts.includes('enter')) attempts.push('enter');
+    if (!attempts.includes('button')) attempts.push('button');
+
+    for (const strategy of attempts) {
+      if (Date.now() > deadline) break;
+      try {
+        if (strategy === 'button') {
+          const button = await waitEnabled(6000);
+          if (!button) continue;
           button.click();
           used = 'button';
-          action = async () => button.click();
-        }
-      } else if (strategy === 'enter') {
-        if (editor) {
+        } else if (strategy === 'enter') {
+          if (!editor) continue;
+          editor.focus();
           pressEnter(editor);
           used = used || 'enter';
-          action = async () => pressEnter(editor);
-        }
-      } else if (strategy === 'form') {
-        const form = formOf(editor);
-        if (form) {
+        } else if (strategy === 'form') {
+          const form = formOf(editor);
+          if (!form) continue;
+          if (typeof form.requestSubmit === 'function') form.requestSubmit();
+          else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
           used = used || 'form';
-          action = async () => {
-            if (typeof form.requestSubmit === 'function') form.requestSubmit();
-            else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-          };
-          await action();
         }
+      } catch {
+        continue;
       }
-
-      if (!action && !used) continue;
 
       const waitUntil = Math.min(deadline, Date.now() + Math.max(1500, step.success.waitMs));
       while (Date.now() < waitUntil) {
-        await sleep(300);
-        if (submitSucceeded(step, editor)) return { ok: true, strategy: used };
-        // reescrever o prompt se o site limpou antes de enviar
-        if (editor && prompt && readEditorText(editor).trim() === '' && strategy === 'enter') {
-          /* nada: o proximo laco tenta de novo */
-        }
+        await sleep(250);
+        if (submitSucceeded(step, editor) || cleared()) return { ok: true, strategy: used };
       }
-      if (Date.now() >= deadline) break;
     }
 
-    // Enviou mas o site nao deu sinal claro de confirmacao: segue para a
-    // captura em vez de abortar. Quem decide se houve resposta e a captura.
     if (used) return { ok: true, strategy: `${used} (sem confirmacao)` };
     return { ok: false, strategy: 'none' };
   }
@@ -458,6 +460,7 @@
         providerId,
         ok: true,
         text: best,
+        meta: { submit: state.lastSubmit, editor: readEditorText(state.editor).slice(0, 40), cands: readCandidates(config.capture || {}).length },
         shareUrl: sharedUrl,
         error: state.warnings.length ? state.warnings.join('; ') : ''
       });
