@@ -98,10 +98,16 @@ for (const id of ids) {
       };
     });
     console.log('DIAG ' + JSON.stringify(record.diag));
+    // Segunda pergunta em pagina recarregada (mesmo comportamento que o
+    // comparador passa a ter: cada rodada com paineis novos).
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(6000);
+    await page.evaluate(`(function(){${source}})()`);
+    await page.waitForTimeout(400);
     record.second = await run(`job_${Date.now()}_b`, 'Explique em uma frase o que é fotossíntese.');
     results.push(record);
     console.log(
-      `${id}: 1ª=${record.first.ok ? 'ok' : 'falha'} (${record.first.text.length}c) erro1="${record.first.error.slice(0,70)}" · 2ª=${record.second.ok ? 'ok' : 'falha'} (${record.second.text.length}c) erro2="${record.second.error.slice(0,70)}"`
+`${id}: 1ª=${record.first.ok ? 'ok' : 'falha'} (${record.first.text.length}c) meta1=${JSON.stringify(record.first.meta)} · 2ª=${record.second.ok ? 'ok' : 'falha'} (${record.second.text.length}c) meta2=${JSON.stringify(record.second.meta)}`
     );
   } catch (error) {
     record.error = String(error?.message || error).slice(0, 200);

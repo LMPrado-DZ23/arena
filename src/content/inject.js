@@ -359,6 +359,33 @@
     }
   }
 
+
+  // Espera o site parar de gerar antes de enviar de novo. Sem isso, o segundo
+  // clique cai no botao "parar" e a nova pergunta nunca e enviada.
+  async function waitForIdle(maxMs = 45000) {
+    const stopSelectors = [
+      'button[data-testid="stop-button"]',
+      'button[aria-label*="Stop" i]',
+      'button[aria-label*="Parar" i]',
+      'button[aria-label*="Cancelar" i]',
+      '[class*="result-streaming"]',
+      '[data-testid*="stop"]'
+    ];
+    const until = Date.now() + maxMs;
+    while (Date.now() < until) {
+      const busy = stopSelectors.some((selector) => {
+        try {
+          return [...document.querySelectorAll(selector)].some((el) => el.getBoundingClientRect().height > 8);
+        } catch {
+          return false;
+        }
+      });
+      if (!busy) return true;
+      await sleep(800);
+    }
+    return false;
+  }
+
   async function runJob(job) {
     const { jobId, providerId, prompt, config, limits } = job;
     if (!jobId || !config || alreadyDone(jobId) || runningJobId) return;
@@ -371,6 +398,8 @@
     const state = { editor: null, prompt: String(prompt || ''), lastSubmit: '', warnings: [] };
 
     try {
+      await waitForIdle();
+
       const baselineList = readCandidates(config.capture || {})
         .map((value) => String(value || '').trim())
         .filter(Boolean);

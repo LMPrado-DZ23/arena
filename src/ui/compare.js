@@ -322,6 +322,14 @@ async function runComparison(mode = 'iframe') {
   $('runTabs').disabled = true;
   setStatus(`Enviando para ${plural(providers.length, 'plataforma', 'plataformas')}…`);
 
+  // Rodada nova comeca com paineis novos: sites como ChatGPT ficam em estado
+  // "gerando" e engoliam o segundo envio quando reaproveitavamos o iframe.
+  if (state.jobId) {
+    setStatus('Recriando os painéis para a próxima pergunta…');
+    buildPanels();
+    await new Promise((resolve) => setTimeout(resolve, 1400));
+  }
+
   for (const provider of providers) renderPanel(provider.id, { status: 'pending', text: '', error: '' });
   renderLiveSummary();
 

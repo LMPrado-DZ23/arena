@@ -3,7 +3,7 @@
     "id": "chatgpt",
     "first": {
       "ok": true,
-      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "text": "O céu é azul porque as moléculas do ar espalham mais a luz azul do Sol do que as outras cores.",
       "error": "",
       "meta": {
         "submit": "button",
@@ -13,11 +13,11 @@
     },
     "second": {
       "ok": true,
-      "text": "O céu é azul porque a atmosfera espalha a luz azul do Sol mais do que as outras cores.",
+      "text": "A fotossíntese é o processo pelo qual as plantas usam a luz do Sol, a água e o gás carbônico para produzir seu próprio alimento e liberar oxigênio.",
       "error": "",
       "meta": {
         "submit": "button",
-        "editor": "",
+        "editor": "\n",
         "cands": 1
       }
     },
@@ -26,7 +26,37 @@
       "editor": "\n",
       "turns": 0,
       "articles": 0,
-      "tail": "a luz azul do Sol mais do que as outras cores.\n\nConverter em PDF\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
+      "tail": "ores.\n\nConverter em PDF\nEsta conversa está sendo útil até agora?\nO ChatGPT pode cometer erros. Confira informações importantes.\nResposta mais recente\n\n\n\n\nPensar"
+    }
+  },
+  {
+    "id": "gemini",
+    "first": {
+      "ok": true,
+      "text": "O céu é azul porque os gases e partículas da atmosfera espalham a luz azul do Sol, que tem comprimento de onda mais curto, com muito mais intensidade do que as outras cores.",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "\n",
+        "cands": 3
+      }
+    },
+    "second": {
+      "ok": true,
+      "text": "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias usam a luz solar para converter água e dióxido de carbono em glicose e oxigênio.",
+      "error": "",
+      "meta": {
+        "submit": "button",
+        "editor": "\n",
+        "cands": 6
+      }
+    },
+    "error": "",
+    "diag": {
+      "editor": "\n",
+      "turns": 0,
+      "articles": 0,
+      "tail": "ito mais intensidade do que as outras cores.\n\n\n\n\nAuto\n\nO Gemini é uma IA e pode cometer erros.\n\nConverter chat para PDF\nAbrir este chat no Acrobat\nFazer upgrade"
     }
   }
 ]
